@@ -56,6 +56,8 @@ export interface ProjectItem {
   githubUrl: string;
   disclaimer?: string;
   accentColor: string;
+  screenshotUrl?: string;
+  pipeline?: { input: string; output: string };
 }
 
 export interface CertificateItem {
@@ -332,7 +334,35 @@ export const PORTFOLIO_DATA = {
       tags: ["Python", "Financial NLP", "FastAPI", "React", "Render"],
       liveUrl: "https://the-concall.onrender.com/",
       githubUrl: "https://github.com/mathurkartik5555-design",
-      accentColor: "#397C78"
+      accentColor: "#397C78",
+      screenshotUrl: "/assets/images/projects/the-concall.png",
+      pipeline: {
+        input: "Earnings Call Audio / PDF",
+        output: "2-Min Capex & Guidance Brief"
+      }
+    },
+    {
+      id: "drhp-analyzer",
+      title: "DRHP Analyzer — AI Public Filing Engine",
+      category: "Capital Markets & IPO Due Diligence",
+      headline: "Automated Draft Red Herring Prospectus Intelligence Engine",
+      description: "An AI-powered regulatory document intelligence engine that parses 400+ page SEBI DRHP filings, extracting promoter background, related-party transactions, litigation risks, and proceeds deployment for rapid IPO evaluation.",
+      features: [
+        "400+ Page PDF Ingestion: High-throughput parser extracting tabular financials and unstructured disclosures.",
+        "Red-Flag & Litigation Audit: Automated classification of contingent liabilities, regulatory notices, and pending litigation.",
+        "Promoter & RPT Forensics: Maps entity cross-holdings, key managerial personnel compensation, and related-party balances.",
+        "Objects of the Issue: Deconstructs planned capex, debt retirement schedules, and fresh issue vs. OFS distribution."
+      ],
+      tags: ["Python", "Document AI", "LangChain", "FastAPI", "React"],
+      liveUrl: "https://the-concall.onrender.com/",
+      githubUrl: "https://github.com/mathurkartik5555-design",
+      disclaimer: "Developed for rapid capital-markets due diligence and institutional research workflows.",
+      accentColor: "#C5A46D",
+      screenshotUrl: "/assets/images/projects/drhp-analyzer.png",
+      pipeline: {
+        input: "400+ Page SEBI DRHP Filing",
+        output: "Red-Flag Audit & Valuation Summary"
+      }
     },
     {
       id: "optionforge",
@@ -350,7 +380,12 @@ export const PORTFOLIO_DATA = {
       liveUrl: "https://preview-chat-adb68929-53bb-43eb-81d5-fd15060237fa.space-z.ai/",
       githubUrl: "https://github.com/mathurkartik5555-design",
       disclaimer: "Presented for research and educational evaluation; not financial advice.",
-      accentColor: "#65B89B"
+      accentColor: "#65B89B",
+      screenshotUrl: "/assets/images/projects/optionforge.png",
+      pipeline: {
+        input: "NSE F&O Option Chains",
+        output: "Real-Time Greeks & Payoff Curves"
+      }
     },
     {
       id: "news-aggregator",
@@ -367,7 +402,12 @@ export const PORTFOLIO_DATA = {
       tags: ["Python", "RSS Integration", "AI Summarization", "React", "Render"],
       liveUrl: "https://news-aggregator-kartik.onrender.com/",
       githubUrl: "https://github.com/mathurkartik5555-design",
-      accentColor: "#C5A46D"
+      accentColor: "#397C78",
+      screenshotUrl: "/assets/images/projects/news-aggregator.png",
+      pipeline: {
+        input: "BSE, NSE, Reuters & Mint Feeds",
+        output: "Sector-Clustered Pre-Market Intel"
+      }
     }
   ] as ProjectItem[],
 
@@ -394,6 +434,14 @@ export const PORTFOLIO_DATA = {
           description: "AI-driven transcript parsing distilling 60-minute earnings calls into 2-minute actionable briefs with sentiment index and guidance tracking.",
           liveUrl: "https://the-concall.onrender.com/",
           accent: "#397C78"
+        },
+        {
+          id: "drhp-analyzer",
+          title: "DRHP Analyzer",
+          category: "IPO Filing Due Diligence",
+          description: "Document intelligence engine extracting promoter background, litigation risks, and IPO proceeds allocation from 400+ page SEBI filings.",
+          liveUrl: "https://the-concall.onrender.com/",
+          accent: "#C5A46D"
         },
         {
           id: "optionforge",
