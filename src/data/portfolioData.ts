@@ -52,11 +52,13 @@ export interface ProjectItem {
   description: string;
   features: string[];
   tags: string[];
-  liveUrl: string;
+  liveUrl?: string;
   githubUrl: string;
+  statusBadge?: string;
   disclaimer?: string;
   accentColor: string;
   screenshotUrl?: string;
+  imagePreview?: string;
   pipeline?: { input: string; output: string };
 }
 
@@ -96,6 +98,7 @@ export interface CareerTimelineMilestone {
   description: string;
   type: 'education' | 'cohort' | 'certification' | 'research' | 'candidacy';
   note?: string;
+  certificateId?: string;
 }
 
 export const PORTFOLIO_DATA = {
@@ -111,8 +114,8 @@ export const PORTFOLIO_DATA = {
     github: "https://github.com/mathurkartik5555-design",
     existingSite: "https://kartik-mathur-portfolio.netlify.app/",
     avatarUrl: "/assets/images/kartik_mathur_portrait.png",
-    statusBadge: "Open to Equity & Private Equity Internships",
-    heroSupporting: "Deconstructing business economics, building linked financial models, and evaluating intrinsic value.",
+    statusBadge: "Investment Research Intern · 7even Ventures LLP",
+    heroSupporting: "",
     heroSecondary: "Research-led. Valuation-focused. Curious about how businesses compound.",
     heroBody: "Exploring businesses, markets, financial models, and the reasoning behind investment decisions.",
     professionalSummary: "Kartik is an Equity Research Analyst with hands-on project experience in equity research, fundamental analysis, financial modelling, and valuation. He has authored an initiating-coverage report on VRL Logistics Ltd. and built finance-oriented tools for earnings-call analysis, derivatives-strategy evaluation, and financial-news intelligence. He is seeking an Equity Research Analyst, Associate, or Research Intern opportunity.",
@@ -334,8 +337,10 @@ export const PORTFOLIO_DATA = {
       tags: ["Python", "Financial NLP", "FastAPI", "React", "Render"],
       liveUrl: "https://the-concall.onrender.com/",
       githubUrl: "https://github.com/mathurkartik5555-design",
+      statusBadge: "Live Suite",
       accentColor: "#397C78",
       screenshotUrl: "/assets/images/projects/the-concall.png",
+      imagePreview: "/assets/images/projects/the-concall.png",
       pipeline: {
         input: "Earnings Call Audio / PDF",
         output: "2-Min Capex & Guidance Brief"
@@ -354,11 +359,12 @@ export const PORTFOLIO_DATA = {
         "Objects of the Issue: Deconstructs planned capex, debt retirement schedules, and fresh issue vs. OFS distribution."
       ],
       tags: ["Python", "Document AI", "LangChain", "FastAPI", "React"],
-      liveUrl: "https://the-concall.onrender.com/",
       githubUrl: "https://github.com/mathurkartik5555-design",
+      statusBadge: "Pipeline Engine",
       disclaimer: "Developed for rapid capital-markets due diligence and institutional research workflows.",
       accentColor: "#C5A46D",
       screenshotUrl: "/assets/images/projects/drhp-analyzer.png",
+      imagePreview: "/assets/images/projects/drhp-analyzer.png",
       pipeline: {
         input: "400+ Page SEBI DRHP Filing",
         output: "Red-Flag Audit & Valuation Summary"
@@ -379,9 +385,11 @@ export const PORTFOLIO_DATA = {
       tags: ["Python", "Black-Scholes Model", "Options Greeks", "React", "TypeScript"],
       liveUrl: "https://preview-chat-adb68929-53bb-43eb-81d5-fd15060237fa.space-z.ai/",
       githubUrl: "https://github.com/mathurkartik5555-design",
+      statusBadge: "Live Suite",
       disclaimer: "Presented for research and educational evaluation; not financial advice.",
       accentColor: "#65B89B",
       screenshotUrl: "/assets/images/projects/optionforge.png",
+      imagePreview: "/assets/images/projects/optionforge.png",
       pipeline: {
         input: "NSE F&O Option Chains",
         output: "Real-Time Greeks & Payoff Curves"
@@ -402,8 +410,10 @@ export const PORTFOLIO_DATA = {
       tags: ["Python", "RSS Integration", "AI Summarization", "React", "Render"],
       liveUrl: "https://news-aggregator-kartik.onrender.com/",
       githubUrl: "https://github.com/mathurkartik5555-design",
+      statusBadge: "Live Suite",
       accentColor: "#397C78",
       screenshotUrl: "/assets/images/projects/news-aggregator.png",
+      imagePreview: "/assets/images/projects/news-aggregator.png",
       pipeline: {
         input: "BSE, NSE, Reuters & Mint Feeds",
         output: "Sector-Clustered Pre-Market Intel"
@@ -440,7 +450,7 @@ export const PORTFOLIO_DATA = {
           title: "DRHP Analyzer",
           category: "IPO Filing Due Diligence",
           description: "Document intelligence engine extracting promoter background, litigation risks, and IPO proceeds allocation from 400+ page SEBI filings.",
-          liveUrl: "https://the-concall.onrender.com/",
+          liveUrl: "https://github.com/mathurkartik5555-design",
           accent: "#C5A46D"
         },
         {
@@ -618,6 +628,52 @@ export const PORTFOLIO_DATA = {
 
   credentials: [
     {
+      id: "seven-ventures",
+      title: "Investment Research Intern",
+      issuer: "7even Ventures LLP (Reporting to Mr. Sajal Goel)",
+      issueDate: "November 30, 2026 — Present",
+      status: "Active Internship",
+      credentialDescription: "Tracking markets, policy rates, and macro releases; analysing businesses, financial statements, valuations, and management quality; building financial models, investment notes, and supporting portfolio monitoring.",
+      topics: [
+        "Macro & Policy Rate Tracking",
+        "Financial Statement & Valuation Analysis",
+        "Financial Modelling & Investment Notes",
+        "Portfolio Monitoring & Research Explainers"
+      ]
+    },
+    {
+      id: "fidelity-investment-management",
+      title: "Investment Management Job Simulation",
+      issuer: "Fidelity International (via Forage)",
+      issueDate: "December 9, 2026",
+      status: "Certificate of Completion",
+      imagePreview: "/assets/certificates/Fidelity_Investment_Management_Forage.png",
+      pdfDownload: "/assets/certificates/Fidelity_Investment_Management_Forage.pdf",
+      credentialDescription: "Completed practical investment management tasks including client advisory communication, managed portfolio optimisation, listed equity evaluation, fixed income analysis, and multi-asset portfolio construction.",
+      topics: [
+        "Managed Investment Portfolio Optimisation",
+        "Publicly Listed Stock Evaluation",
+        "Fixed Income Analysis",
+        "Multi-Asset Portfolio Construction"
+      ]
+    },
+    {
+      id: "mckinsey-forward",
+      title: "Forward Program",
+      issuer: "McKinsey.org",
+      issueDate: "December 7, 2026",
+      status: "Completed",
+      imagePreview: "/assets/certificates/McKinsey_Forward_Program.png",
+      pdfDownload: "/assets/certificates/McKinsey_Forward_Program.pdf",
+      credentialDescription: "Completed the McKinsey.org Forward online learning program focused on structured problem-solving, influential communication, adaptability and resilience, and building a foundational digital toolkit.",
+      topics: [
+        "McKinsey Structured Problem-Solving",
+        "Effective & Influential Communication",
+        "Adaptability & Resilience Mindsets",
+        "Foundational Digital Toolkit"
+      ]
+    },
+    {
       id: "valuation-school",
       title: "Equity Research Cohort",
       issuer: "The Valuation School",
@@ -708,6 +764,43 @@ export const PORTFOLIO_DATA = {
         "Live Market Equities: HSBC, Alibaba (BABA), BP, Volkswagen (VW), Microsoft (MSFT)",
         "Market Making: $51,350 Commission Generated across 63 Exchange & 13 Chat Trades"
       ]
+    },
+    {
+      id: "fidelity-forage",
+      title: "Investment Management Job Simulation",
+      issuer: "Fidelity International (via Forage)",
+      subtitle: "Practical Tasks in Portfolio Optimization & Equity Evaluation",
+      issueDate: "December 9, 2026",
+      status: "Certificate of Completion",
+      score: "Verified · Forage",
+      imagePreview: "/assets/certificates/Fidelity_Investment_Management_Forage_2026.png",
+      pdfDownload: "/assets/certificates/Fidelity_Investment_Management_Forage_2026.pdf",
+      credentialDescription: "Completed practical investment management tasks for Fidelity International via Forage, covering client investment advisory, managed portfolio optimisation, publicly listed equity evaluation, fixed income analysis, and multi-asset portfolio construction.",
+      topics: [
+        "Client Investment Management Advisory",
+        "Managed Portfolio Optimisation",
+        "Publicly Listed Stock Evaluation",
+        "Fixed Income Investment Analysis",
+        "Multi-Asset Portfolio Construction",
+        "Market-Driven Investment Ideas"
+      ]
+    },
+    {
+      id: "mckinsey-forward",
+      title: "McKinsey.org Forward Program",
+      issuer: "McKinsey.org",
+      subtitle: "Problem-Solving, Structured Communication & Digital Toolkit",
+      issueDate: "December 7, 2026",
+      status: "Completed",
+      imagePreview: "/assets/certificates/McKinsey_Forward_2026.png",
+      pdfDownload: "/assets/certificates/McKinsey_Forward_2026.pdf",
+      credentialDescription: "Completed the McKinsey.org Forward online learning program focused on applying structured problem-solving frameworks, influential communication, adaptable resilience habits, and foundational digital toolkits. (Non-accredited completion badge; McKinsey.org is not an accredited education body.)",
+      topics: [
+        "McKinsey Approach to Problem-Solving",
+        "Effective & Influential Communication",
+        "Adaptability & Resilience Habits",
+        "Foundational Digital Toolkit"
+      ]
     }
   ] as CertificateItem[],
 
@@ -763,7 +856,7 @@ export const PORTFOLIO_DATA = {
     },
     {
       step: 2,
-      title: "Bachelor of Commerce (Honours)",
+      title: "Bachelor of Commerce (Honours) — B.Com (H)",
       organization: "Vivekananda Institute of Professional Studies (VIPS-TC), Delhi",
       periodOrDate: "Aug 2025 – Present (Ongoing)",
       statusBadge: "Undergraduate Degree",
@@ -774,47 +867,95 @@ export const PORTFOLIO_DATA = {
     },
     {
       step: 3,
-      title: "Equity Research Cohort",
-      organization: "The Valuation School",
-      periodOrDate: "2025–26 Cohort",
-      statusBadge: "Mentored by Parth Verma",
-      scoreOrDetail: "Completed & Certified",
-      description: "Intensive cohort program focused on fundamental equity research, financial statement forensics, 3-statement financial modelling, and valuation discipline.",
-      type: "cohort"
+      title: "Investment Products & Wealth Management",
+      organization: "VIPS-TC × CIEL × FinX",
+      periodOrDate: "Academic Year 2025–26",
+      statusBadge: "Completed",
+      scoreOrDetail: "Upskilling & Value Added Certification",
+      description: "Specialized academic certification on wealth planning, mutual fund structuring, fixed income products, and portfolio asset allocation.",
+      type: "certification",
+      certificateId: "wealth-management"
     },
     {
       step: 4,
-      title: "NISM Series VIII — Equity Derivatives",
-      organization: "National Institute of Securities Markets (NISM)",
-      periodOrDate: "Jun 2026 · Valid until Jun 2029",
-      statusBadge: "Passed Examination",
-      scoreOrDetail: "Score: 70.25 / 100",
-      description: "SEBI-mandated qualification verifying mastery in equity derivatives mechanics, Futures & Options pricing, Options Greeks hedging, and risk management.",
-      type: "certification"
+      title: "Equity Research Cohort",
+      organization: "The Valuation School (Mentor: Parth Verma)",
+      periodOrDate: "2025–26 Cohort · Issued Aug 25, 2026",
+      statusBadge: "Completed & Certified",
+      scoreOrDetail: "Cert ID: fcf98a95-23d2",
+      description: "Intensive cohort program focused on fundamental equity research, financial statement forensics, 3-statement financial modelling, and DCF valuation discipline.",
+      type: "cohort",
+      certificateId: "valuation-school"
     },
     {
       step: 5,
-      title: "VRL Logistics Ltd. Initiating-Coverage Report",
-      organization: "Academic / Cohort Research Project",
+      title: "VRL Logistics Ltd. — Initiating Coverage Report",
+      organization: "The Valuation School · Cohort Research Project",
       periodOrDate: "Dec 2025 – Jul 2026",
       statusBadge: "Initiating Coverage",
-      scoreOrDetail: "34 Pages · Integrated Model",
+      scoreOrDetail: "34 Pages · Linked DCF Model",
       description: "Authored an exhaustive 34-page initiating coverage report on VRL Logistics Ltd. Conducted DCF valuation, relative EV/EBIT multiples, DuPont analysis, and peer benchmarking.",
       type: "research",
       note: "Cohort academic research project (not professional employment experience)."
     },
     {
       step: 6,
-      title: "NISM Series XV — Research Analyst",
+      title: "NISM Series VIII — Equity Derivatives Certification",
       organization: "National Institute of Securities Markets (NISM)",
-      periodOrDate: "Aug 2026 · Valid until Aug 2029",
+      periodOrDate: "Jun 28, 2026 · Valid until Jun 27, 2029",
       statusBadge: "Passed Examination",
-      scoreOrDetail: "Score: 61.75 / 100",
-      description: "SEBI-mandated qualification for Research Analysts covering Indian regulatory frameworks, economic analysis, company valuation, and professional ethics.",
-      type: "certification"
+      scoreOrDetail: "Score: 70.25 / 100",
+      description: "SEBI-mandated qualification verifying mastery in equity derivatives mechanics, Futures & Options pricing, Options Greeks hedging, and risk containment.",
+      type: "certification",
+      certificateId: "nism-viii"
     },
     {
       step: 7,
+      title: "NISM Series XV — Research Analyst Certification",
+      organization: "National Institute of Securities Markets (NISM)",
+      periodOrDate: "Aug 05, 2026 · Valid until Aug 04, 2029",
+      statusBadge: "Passed Examination",
+      scoreOrDetail: "Score: 61.75 / 100",
+      description: "SEBI-mandated qualification for Research Analysts covering Indian regulatory frameworks, economic analysis, company valuation, and professional ethics.",
+      type: "certification",
+      certificateId: "nism-xv"
+    },
+    {
+      step: 8,
+      title: "Investing Simulator Challenge 2026",
+      organization: "CFA Institute · Powered by AmplifyME",
+      periodOrDate: "Oct 08, 2026",
+      statusBadge: "Challenge Completed",
+      scoreOrDetail: "100% Flow Execution · ~$19.8M Book",
+      description: "Rotated across Sell-Side Market Making ($51,350 commission, 0% fat finger errors across 76 orders) and Buy-Side Asset Management managing a simulated ~$19.8M multi-asset book.",
+      type: "certification",
+      certificateId: "cfa-investing-simulator"
+    },
+    {
+      step: 9,
+      title: "McKinsey.org Forward Program",
+      organization: "McKinsey.org",
+      periodOrDate: "Dec 07, 2026",
+      statusBadge: "Program Completed",
+      scoreOrDetail: "Problem-Solving & Digital Toolkit",
+      description: "Completed the McKinsey.org Forward program developing structured problem-solving, influential communication, adaptability habits, and a foundational digital toolkit.",
+      type: "certification",
+      note: "Non-accredited completion badge (McKinsey.org is not an accredited education body).",
+      certificateId: "mckinsey-forward"
+    },
+    {
+      step: 10,
+      title: "Investment Management Job Simulation",
+      organization: "Fidelity International (via Forage)",
+      periodOrDate: "Dec 09, 2026",
+      statusBadge: "Certificate of Completion",
+      scoreOrDetail: "Multi-Asset Portfolio Construction",
+      description: "Completed practical simulations in client investment advisory, managed portfolio optimisation, listed equity evaluation, fixed income analysis, and multi-asset construction.",
+      type: "certification",
+      certificateId: "fidelity-forage"
+    },
+    {
+      step: 11,
       title: "CFA Level I Candidate",
       organization: "CFA Institute",
       periodOrDate: "Active Candidate",

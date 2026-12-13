@@ -1,5 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Lenis from 'lenis';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { AnimatePresence } from 'framer-motion';
 import { Preloader } from './components/Preloader';
 import { Navbar } from './components/Navbar';
@@ -14,18 +16,23 @@ import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { PixelCursorTrail } from './components/PixelCursorTrail';
 
+gsap.registerPlugin(ScrollTrigger);
+
 export const App: React.FC = () => {
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [activeSection, setActiveSection] = useState<string>('hero');
+  const lenisRef = useRef<Lenis | null>(null);
 
-  // Initialize Lenis smooth scrolling
+  // Initialize Lenis smooth scrolling & sync with GSAP ScrollTrigger
   useEffect(() => {
-    // Check if user prefers reduced motion
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) return;
+    if (prefersReducedMotion) {
+      lenisRef.current = null;
+      return;
+    }
 
     const lenis = new Lenis({
-      duration: 1.2,
+      duration: 1.15,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: 'vertical',
       gestureOrientation: 'vertical',
@@ -34,8 +41,12 @@ export const App: React.FC = () => {
       touchMultiplier: 2.0,
     });
 
-    let animationFrameId: number;
+    lenisRef.current = lenis;
+    (window as unknown as { __portfolioLenis?: Lenis }).__portfolioLenis = lenis;
 
+    lenis.on('scroll', ScrollTrigger.update);
+
+    let animationFrameId: number;
     function raf(time: number) {
       lenis.raf(time);
       animationFrameId = requestAnimationFrame(raf);
@@ -45,11 +56,67 @@ export const App: React.FC = () => {
 
     return () => {
       cancelAnimationFrame(animationFrameId);
+      lenis.off('scroll', ScrollTrigger.update);
       lenis.destroy();
+      lenisRef.current = null;
+      delete (window as unknown as { __portfolioLenis?: Lenis }).__portfolioLenis;
     };
   }, []);
 
-  // Track active section for Navbar underline indicator
+  // Refresh ScrollTrigger after mount, preloader completion, fonts, and images settle
+  useEffect(() => {
+    const refresh = () => {
+      ScrollTrigger.refresh();
+    };
+
+    const rafId = requestAnimationFrame(refresh);
+    const timer = window.setTimeout(refresh, 350);
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(refresh).catch(() => {});
+    }
+
+    window.addEventListener('load', refresh);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.clearTimeout(timer);
+      window.removeEventListener('load', refresh);
+    };
+  }, [isLoading]);
+
+  // Coordinate hash/anchor clicks with Lenis or reduced-motion fallback
+  useEffect(() => {
+    const handleAnchorClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      const anchor = target?.closest('a[href^="#"]') as HTMLAnchorElement | null;
+      if (!anchor) return;
+
+      const href = anchor.getAttribute('href');
+      if (!href || href.length <= 1) return;
+
+      const targetEl = document.getElementById(href.slice(1));
+      if (!targetEl) return;
+
+      e.preventDefault();
+      if (window.location.hash !== href) {
+        window.history.pushState(null, '', href);
+      }
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!prefersReducedMotion && lenisRef.current) {
+        lenisRef.current.scrollTo(targetEl, { duration: 1.0 });
+      } else {
+        const y = targetEl.getBoundingClientRect().top + window.scrollY;
+        window.scrollTo({ top: y, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+      }
+    };
+
+    document.addEventListener('click', handleAnchorClick);
+    return () => document.removeEventListener('click', handleAnchorClick);
+  }, []);
+
+  // Track active section using live viewport bounds (immune to pin-spacer drift)
   useEffect(() => {
     const sections = [
       'hero',
@@ -63,14 +130,13 @@ export const App: React.FC = () => {
     ];
 
     const handleScroll = () => {
-      const scrollPosition = window.scrollY + 220;
+      const probeY = 220;
 
       for (const sectionId of sections) {
         const element = document.getElementById(sectionId);
         if (element) {
-          const top = element.offsetTop;
-          const height = element.offsetHeight;
-          if (scrollPosition >= top && scrollPosition < top + height) {
+          const rect = element.getBoundingClientRect();
+          if (rect.top <= probeY && rect.bottom > probeY) {
             setActiveSection(sectionId);
             break;
           }
@@ -78,12 +144,13 @@ export const App: React.FC = () => {
       }
     };
 
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   return (
-    <div className="min-h-screen bg-finance-base text-finance-mist selection:bg-finance-teal selection:text-white flex flex-col font-sans relative">
+    <div className="min-h-screen bg-finance-base text-finance-mist selection:bg-finance-teal selection:text-white flex flex-col font-sans relative overflow-x-clip">
 
       {/* Cinematic Institutional Preloader */}
       <AnimatePresence mode="wait">
@@ -97,7 +164,7 @@ export const App: React.FC = () => {
 
       <Navbar activeSection={activeSection} />
 
-      <main className="flex-1">
+      <main className="flex-1 overflow-x-clip">
         <Hero />
         <ResearchIdentity />
         <FeaturedResearch />

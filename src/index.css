@@ -126,6 +126,11 @@ a:focus-visible, button:focus-visible {
   outline-offset: 3px;
 }
 
+/* Ensure pinned/sticky ancestors stay clip-safe without creating scroll containers */
+.overflow-x-clip-safe {
+  overflow-x: clip;
+}
+
 /* Respect Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {

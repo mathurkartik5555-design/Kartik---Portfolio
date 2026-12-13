@@ -44,31 +44,33 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
         style={{ scaleX: scrollYProgress }}
         className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-finance-teal via-finance-jade to-finance-brass origin-left pointer-events-none"
       />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-5 xl:px-8 flex items-center justify-between gap-2 xl:gap-4">
         
         {/* Brand identity */}
-        <a href="#hero" className="flex items-center gap-3.5 group focus:outline-none">
-          <div className="w-10 h-10 rounded-xl bg-finance-petrol border border-finance-teal/40 flex items-center justify-center font-display font-extrabold text-finance-jade text-sm transition-all duration-300 group-hover:scale-105 group-hover:border-finance-jade shadow-sm">
+        <a href="#hero" className="flex items-center gap-2.5 xl:gap-3 group focus:outline-none shrink-0">
+          <div className="w-9 h-9 xl:w-10 xl:h-10 rounded-xl bg-finance-petrol border border-finance-teal/40 flex items-center justify-center font-display font-extrabold text-finance-jade text-xs xl:text-sm transition-all duration-300 group-hover:scale-105 group-hover:border-finance-jade shadow-sm shrink-0">
             KM
           </div>
-          <div>
-            <div className="font-display font-bold text-finance-mist tracking-tight text-base sm:text-lg group-hover:text-white transition-colors flex items-center gap-2">
+          <div className="min-w-0">
+            <div className="font-display font-bold text-finance-mist tracking-tight text-sm sm:text-base xl:text-lg group-hover:text-white transition-colors flex items-center gap-1.5 xl:gap-2 whitespace-nowrap">
               <span>Kartik Mathur</span>
-              <span className="inline-block w-1.5 h-1.5 rounded-full bg-finance-jade animate-pulse" />
+              <span className="inline-block w-1.5 h-1.5 rounded-full bg-finance-jade animate-pulse shrink-0" />
             </div>
-            <div className="text-[10px] font-mono text-finance-lavender tracking-widest uppercase">
-              Aspiring Equity Research Analyst
+            <div className="text-[10px] font-mono text-finance-lavender tracking-wider uppercase whitespace-nowrap">
+              <span className="xl:hidden">Equity Research</span>
+              <span className="hidden xl:inline 2xl:hidden">Equity Research Analyst</span>
+              <span className="hidden 2xl:inline">Aspiring Equity Research Analyst</span>
             </div>
           </div>
         </a>
 
         {/* Desktop Limelight Navigation Dock shifted to top bar */}
-        <div className="hidden lg:block">
+        <div className="hidden lg:flex items-center justify-center min-w-0">
           <LimelightNav activeId={activeSection} />
         </div>
 
         {/* Action Buttons */}
-        <div className="hidden sm:flex items-center gap-3">
+        <div className="hidden sm:flex items-center gap-3 shrink-0">
           <a
             href="/assets/docs/Kartik_Mathur_Resume.pdf"
             download="Kartik_Mathur_Resume.pdf"

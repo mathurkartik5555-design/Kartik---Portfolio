@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { Home, FileText, TrendingUp, Cpu, Award, Mail, Layers } from "lucide-react";
+import { Home, FileText, TrendingUp, Cpu, Award, Mail, Layers, GraduationCap } from "lucide-react";
 
 export interface NavItem {
   id: string;
@@ -19,13 +19,14 @@ export interface LimelightNavProps {
 }
 
 const defaultNavItems: NavItem[] = [
-  { id: "hero", icon: <Home className="w-4 h-4" />, label: "Home", href: "#hero" },
-  { id: "research", icon: <FileText className="w-4 h-4" />, label: "Research", href: "#research" },
-  { id: "vrl-logistics", icon: <TrendingUp className="w-4 h-4" />, label: "VRL Model", href: "#vrl-logistics" },
-  { id: "projects", icon: <Cpu className="w-4 h-4" />, label: "AI Tools", href: "#projects" },
-  { id: "skills", icon: <Layers className="w-4 h-4" />, label: "Skills", href: "#skills" },
-  { id: "credentials", icon: <Award className="w-4 h-4" />, label: "Credentials", href: "#credentials" },
-  { id: "contact", icon: <Mail className="w-4 h-4" />, label: "Contact", href: "#contact" },
+  { id: "hero", icon: <Home className="w-3.5 h-3.5 2xl:w-4 2xl:h-4" />, label: "Home", href: "#hero" },
+  { id: "research", icon: <FileText className="w-3.5 h-3.5 2xl:w-4 2xl:h-4" />, label: "Research", href: "#research" },
+  { id: "vrl-logistics", icon: <TrendingUp className="w-3.5 h-3.5 2xl:w-4 2xl:h-4" />, label: "VRL Model", href: "#vrl-logistics" },
+  { id: "projects", icon: <Cpu className="w-3.5 h-3.5 2xl:w-4 2xl:h-4" />, label: "AI Tools", href: "#projects" },
+  { id: "skills", icon: <Layers className="w-3.5 h-3.5 2xl:w-4 2xl:h-4" />, label: "Skills", href: "#skills" },
+  { id: "credentials", icon: <Award className="w-3.5 h-3.5 2xl:w-4 2xl:h-4" />, label: "Credentials", href: "#credentials" },
+  { id: "education", icon: <GraduationCap className="w-3.5 h-3.5 2xl:w-4 2xl:h-4" />, label: "Timeline", href: "#education" },
+  { id: "contact", icon: <Mail className="w-3.5 h-3.5 2xl:w-4 2xl:h-4" />, label: "Contact", href: "#contact" },
 ];
 
 /**
@@ -55,7 +56,7 @@ export const LimelightNav: React.FC<LimelightNavProps> = ({
   return (
     <nav
       aria-label="Portfolio Navigation"
-      className={`relative inline-flex items-center gap-1 p-1.5 rounded-2xl bg-finance-petrol/75 backdrop-blur-2xl border border-finance-teal/30 shadow-[0_12px_40px_rgba(0,0,0,0.45)] ${className}`}
+      className={`relative inline-flex items-center gap-0 xl:gap-0.5 2xl:gap-1 p-1 2xl:p-1.5 rounded-2xl bg-finance-petrol/75 backdrop-blur-2xl border border-finance-teal/30 shadow-[0_12px_40px_rgba(0,0,0,0.45)] max-w-full ${className}`}
     >
       {items.map((item) => {
         const isActive = currentActive === item.id;
@@ -69,7 +70,7 @@ export const LimelightNav: React.FC<LimelightNavProps> = ({
             key={item.id}
             {...(componentProps as any)}
             onClick={() => handleItemClick(item)}
-            className={`relative group px-3 py-1.5 rounded-xl flex items-center gap-1.5 text-xs font-mono font-medium transition-all duration-250 select-none outline-none focus-visible:ring-1 focus-visible:ring-finance-teal/60 whitespace-nowrap ${
+            className={`relative group px-1.5 xl:px-2 2xl:px-2.5 py-1.5 rounded-xl flex items-center gap-1 2xl:gap-1.5 text-[10px] xl:text-[11px] 2xl:text-xs font-mono font-medium transition-all duration-200 select-none outline-none focus-visible:ring-1 focus-visible:ring-finance-teal/60 whitespace-nowrap shrink-0 ${
               isActive
                 ? "text-white"
                 : "text-finance-mist/75 hover:text-white hover:bg-white/[0.04]"
@@ -118,7 +119,7 @@ export const LimelightNav: React.FC<LimelightNavProps> = ({
             </span>
 
             {/* Label */}
-            <span className="relative z-10 hidden sm:inline-block tracking-wide whitespace-nowrap">
+            <span className="relative z-10 hidden sm:inline-block tracking-normal 2xl:tracking-wide whitespace-nowrap">
               {item.label}
             </span>
 
@@ -126,7 +127,7 @@ export const LimelightNav: React.FC<LimelightNavProps> = ({
             {isActive && (
               <motion.span
                 layoutId="limelight-dot"
-                className="relative z-10 w-1 h-1 rounded-full bg-finance-teal shadow-[0_0_6px_#2FE6DE]"
+                className="relative z-10 hidden 2xl:inline-block w-1 h-1 rounded-full bg-finance-teal shadow-[0_0_6px_#2FE6DE]"
               />
             )}
           </Component>
