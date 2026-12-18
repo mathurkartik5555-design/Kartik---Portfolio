@@ -46,9 +46,9 @@ const SocialFlipNode: React.FC<{
       >
         {/* Front face – letter */}
         <div
-          className="absolute inset-0 flex items-center justify-center rounded-xl
-            bg-finance-petrol/80 border border-finance-teal/30 
-            text-finance-mist text-sm font-display font-bold
+          className="type-label absolute inset-0 flex items-center justify-center rounded-xl
+            bg-[#121418] border border-white/15
+            text-[#F4F4F5]
             shadow-lg backface-hidden"
           style={{ backfaceVisibility: "hidden" }}
         >
@@ -57,9 +57,9 @@ const SocialFlipNode: React.FC<{
 
         {/* Back face – icon */}
         <div
-          className="absolute inset-0 flex items-center justify-center rounded-xl
-            bg-finance-jade/90 border border-finance-jade
-            text-finance-base text-base
+          className="type-body absolute inset-0 flex items-center justify-center rounded-xl
+            bg-[#27272A] border border-white/30
+            text-[#F4F4F5]
             shadow-lg"
           style={{
             backfaceVisibility: "hidden",
@@ -78,7 +78,7 @@ const SocialFlipNode: React.FC<{
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 4 }}
             transition={{ duration: 0.15 }}
-            className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-0.5 rounded-md bg-finance-base/95 border border-finance-teal/30 text-[10px] font-mono text-finance-jade whitespace-nowrap z-20"
+            className="type-label absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-0.5 rounded-md bg-[#121418]/95 border border-white/20 text-[#F4F4F5] whitespace-nowrap z-20"
           >
             {item.label}
           </motion.div>
@@ -96,7 +96,7 @@ export const SocialFlipButton: React.FC<SocialFlipButtonProps> = ({
 
   return (
     <div
-      className={`flex items-center gap-2 ${className}`}
+      className={`flex items-center gap-4 ${className}`}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >

@@ -35,7 +35,7 @@ export const HeroScene: React.FC = () => {
 
     // Scene Setup
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x171a3a, 0.04);
+    scene.fog = new THREE.FogExp2(0x0b0c0e, 0.04);
 
     const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 100);
     camera.position.set(0, 0, 8.5);
@@ -55,12 +55,12 @@ export const HeroScene: React.FC = () => {
       return () => mediaQuery.removeEventListener('change', handleMotionChange);
     }
 
-    // Colors aligned with brand identity
-    const COLOR_TEAL = 0x397c78;
-    const COLOR_JADE = 0x65b89b;
-    const COLOR_BRASS = 0xc5a46d;
-    const COLOR_PETROL = 0x123b46;
-    const COLOR_INDIGO = 0x20365f;
+    // Monochrome obsidian/zinc palette
+    const COLOR_MID = 0x71717a;
+    const COLOR_LIGHT = 0xd4d4d8;
+    const COLOR_BRIGHT = 0xf4f4f5;
+    const COLOR_SURFACE = 0x181b20;
+    const COLOR_SLATE = 0x27272a;
 
     // Root Group for Mouse Parallax
     const instrumentGroup = new THREE.Group();
@@ -69,7 +69,7 @@ export const HeroScene: React.FC = () => {
     // 1. Central Faceted Valuation Prism (Octahedron with Dual Shells)
     const prismGeo = new THREE.OctahedronGeometry(1.6, 0);
     const prismMat = new THREE.MeshStandardMaterial({
-      color: COLOR_PETROL,
+      color: COLOR_SURFACE,
       roughness: 0.15,
       metalness: 0.85,
       transparent: true,
@@ -79,13 +79,13 @@ export const HeroScene: React.FC = () => {
     const prismMesh = new THREE.Mesh(prismGeo, prismMat);
     instrumentGroup.add(prismMesh);
 
-    // Brass wireframe cage around the prism
+    // Wireframe cage around the prism
     const wireGeo = new THREE.OctahedronGeometry(1.62, 0);
     const wireMat = new THREE.MeshBasicMaterial({
-      color: COLOR_BRASS,
+      color: COLOR_BRIGHT,
       wireframe: true,
       transparent: true,
-      opacity: 0.75,
+      opacity: 0.65,
     });
     const wireMesh = new THREE.Mesh(wireGeo, wireMat);
     instrumentGroup.add(wireMesh);
@@ -94,7 +94,7 @@ export const HeroScene: React.FC = () => {
     const planesGroup = new THREE.Group();
     const planeGeo = new THREE.PlaneGeometry(3.6, 2.2);
     const planeHeights = [-0.9, 0.0, 0.9];
-    const planeColors = [COLOR_TEAL, COLOR_INDIGO, COLOR_JADE];
+    const planeColors = [COLOR_MID, COLOR_SLATE, COLOR_LIGHT];
 
     planeHeights.forEach((h, idx) => {
       const planeMat = new THREE.MeshStandardMaterial({
@@ -113,9 +113,9 @@ export const HeroScene: React.FC = () => {
       // Fine perimeter line for each plane
       const edges = new THREE.EdgesGeometry(planeGeo);
       const edgeMat = new THREE.LineBasicMaterial({
-        color: idx === 1 ? COLOR_BRASS : COLOR_JADE,
+        color: idx === 1 ? COLOR_BRIGHT : COLOR_LIGHT,
         transparent: true,
-        opacity: 0.6,
+        opacity: 0.5,
       });
       const edgeLine = new THREE.LineSegments(edges, edgeMat);
       edgeLine.rotation.x = Math.PI / 2.3;
@@ -127,9 +127,9 @@ export const HeroScene: React.FC = () => {
     // 3. Fine Orbital Rings (Governance & Risk Boundaries)
     const ring1Geo = new THREE.TorusGeometry(2.6, 0.015, 16, 100);
     const ring1Mat = new THREE.MeshBasicMaterial({
-      color: COLOR_BRASS,
+      color: COLOR_BRIGHT,
       transparent: true,
-      opacity: 0.65,
+      opacity: 0.55,
     });
     const ring1 = new THREE.Mesh(ring1Geo, ring1Mat);
     ring1.rotation.x = Math.PI / 3;
@@ -137,7 +137,7 @@ export const HeroScene: React.FC = () => {
 
     const ring2Geo = new THREE.TorusGeometry(3.1, 0.012, 16, 120);
     const ring2Mat = new THREE.MeshBasicMaterial({
-      color: COLOR_TEAL,
+      color: COLOR_MID,
       transparent: true,
       opacity: 0.45,
     });
@@ -150,7 +150,7 @@ export const HeroScene: React.FC = () => {
     const blocksGroup = new THREE.Group();
     const boxGeo = new THREE.BoxGeometry(0.35, 0.35, 0.35);
     const boxMat = new THREE.MeshStandardMaterial({
-      color: COLOR_JADE,
+      color: COLOR_LIGHT,
       metalness: 0.8,
       roughness: 0.2,
       transparent: true,
@@ -182,7 +182,7 @@ export const HeroScene: React.FC = () => {
     const particlesGeo = new THREE.BufferGeometry();
     particlesGeo.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
     const particlesMat = new THREE.PointsMaterial({
-      color: COLOR_MIST_GLOW(COLOR_JADE),
+      color: COLOR_MIST_GLOW(COLOR_LIGHT),
       size: 0.055,
       transparent: true,
       opacity: 0.75,
@@ -198,17 +198,17 @@ export const HeroScene: React.FC = () => {
     const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
     scene.add(ambientLight);
 
-    const tealLight = new THREE.DirectionalLight(COLOR_TEAL, 2.2);
-    tealLight.position.set(5, 4, 6);
-    scene.add(tealLight);
+    const keyLight = new THREE.DirectionalLight(COLOR_LIGHT, 2.2);
+    keyLight.position.set(5, 4, 6);
+    scene.add(keyLight);
 
-    const brassLight = new THREE.PointLight(COLOR_BRASS, 2.5, 12);
-    brassLight.position.set(-4, -3, 3);
-    scene.add(brassLight);
+    const rimLight = new THREE.PointLight(COLOR_BRIGHT, 2.2, 12);
+    rimLight.position.set(-4, -3, 3);
+    scene.add(rimLight);
 
-    const petrolFill = new THREE.DirectionalLight(COLOR_PETROL, 1.5);
-    petrolFill.position.set(0, -5, -4);
-    scene.add(petrolFill);
+    const fillLight = new THREE.DirectionalLight(COLOR_SLATE, 1.5);
+    fillLight.position.set(0, -5, -4);
+    scene.add(fillLight);
 
     // Mouse Interaction for Parallax
     let mouseX = 0;
@@ -302,13 +302,13 @@ export const HeroScene: React.FC = () => {
   if (!webglSupported || prefersReducedMotion) {
     return (
       <div className="w-full h-full flex items-center justify-center p-8">
-        <div className="relative w-64 h-64 border border-finance-teal/30 rounded-2xl bg-finance-petrol/20 backdrop-blur-md flex items-center justify-center">
-          <div className="absolute inset-4 border border-finance-brass/40 rounded-xl rotate-12"></div>
-          <div className="absolute inset-8 border border-finance-jade/40 rounded-lg -rotate-6"></div>
-          <div className="w-16 h-16 rounded-full border border-finance-brass flex items-center justify-center">
-            <div className="w-6 h-6 rotate-45 border-2 border-finance-jade"></div>
+        <div className="relative w-64 h-64 border border-white/15 rounded-2xl bg-[#121418]/60 backdrop-blur-md flex items-center justify-center">
+          <div className="absolute inset-4 border border-white/20 rounded-xl rotate-12"></div>
+          <div className="absolute inset-8 border border-white/15 rounded-lg -rotate-6"></div>
+          <div className="w-16 h-16 rounded-full border border-white/25 flex items-center justify-center">
+            <div className="w-6 h-6 rotate-45 border-2 border-[#F4F4F5]"></div>
           </div>
-          <div className="absolute bottom-3 text-[10px] font-mono uppercase tracking-widest text-finance-lavender">
+          <div className="type-label absolute bottom-3 uppercase tracking-widest text-[#A1A1AA]">
             Research Instrument
           </div>
         </div>
@@ -320,11 +320,11 @@ export const HeroScene: React.FC = () => {
     <div ref={containerRef} className="w-full h-full min-h-[420px] relative pointer-events-none">
       <canvas ref={canvasRef} className="w-full h-full block" />
       {/* Decorative metadata badges embedded in 3D frame */}
-      <div className="absolute top-4 right-4 hidden md:flex flex-col items-end gap-1.5 opacity-70">
-        <span className="text-[10px] font-mono tracking-widest text-finance-jade bg-finance-petrol/60 px-2.5 py-0.5 rounded border border-finance-teal/30">
+      <div className="absolute top-4 right-4 hidden md:flex flex-col items-end gap-2 opacity-70">
+        <span className="type-label tracking-widest text-[#F4F4F5] bg-[#121418]/80 px-2.5 py-0.5 rounded border border-white/15">
           SYS // VALUATION PRISM
         </span>
-        <span className="text-[9px] font-mono text-finance-lavender">
+        <span className="type-label text-[#A1A1AA]">
           AXES: 4D RESEARCH MATRIX
         </span>
       </div>

@@ -56,17 +56,17 @@ export const MagneticButton: React.FC<MagneticButtonProps> = ({
   };
 
   const baseStyles =
-    'relative inline-flex items-center justify-center font-display font-semibold transition-all duration-300 rounded-xl select-none overflow-hidden group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-finance-jade focus-visible:ring-offset-2 focus-visible:ring-offset-finance-base';
+    'type-body relative inline-flex items-center justify-center transition-all duration-300 rounded-xl select-none overflow-hidden group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4F4F5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0C0E]';
 
   const variantStyles = {
     primary:
-      'bg-finance-jade hover:bg-finance-jade/95 text-finance-base px-6 py-3.5 text-sm shadow-glow-jade border border-finance-jade/60 active:scale-[0.97]',
+      'bg-[#E4E4E7] hover:bg-white text-[#0B0C0E] px-5 py-3 border border-white/20 active:scale-[0.97]',
     brass:
-      'bg-finance-brass hover:bg-finance-brass/95 text-finance-base px-6 py-3.5 text-sm shadow-glow-brass border border-finance-brass/60 active:scale-[0.97]',
+      'bg-[#27272A] hover:bg-[#323236] text-[#F4F4F5] px-5 py-3 border border-white/20 active:scale-[0.97]',
     secondary:
-      'bg-finance-petrol/60 hover:bg-finance-teal/35 text-finance-mist hover:text-white px-5 py-3.5 text-sm border border-finance-teal/30 hover:border-finance-jade/50 backdrop-blur-md active:scale-[0.97]',
+      'bg-[#121418] hover:bg-[#202024] text-[#F4F4F5] hover:text-white px-5 py-3 border border-white/15 hover:border-white/30 backdrop-blur-md active:scale-[0.97]',
     ghost:
-      'bg-transparent hover:bg-finance-petrol/40 text-finance-mist hover:text-white px-4 py-2.5 text-xs border border-transparent hover:border-finance-teal/30 active:scale-[0.97]',
+      'bg-transparent hover:bg-[#202024] text-[#A1A1AA] hover:text-white px-4 py-2.5 border border-transparent hover:border-white/15 active:scale-[0.97]',
   };
 
   const content = (

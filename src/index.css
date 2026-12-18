@@ -4,27 +4,117 @@
 
 :root {
   color-scheme: dark;
-  font-feature-settings: 'tnum' 1, 'lnum' 1, 'cv02' 1, 'cv03' 1, 'cv04' 1;
+  --accent: #D4A853;
+  font-feature-settings: 'tnum' 1, 'lnum' 1;
 }
 
-/* Custom Institutional Scrollbar */
+@layer base {
+  h1, h2, h3, h4, h5, h6, button, input {
+    font: inherit;
+  }
+
+  strong, b {
+    font-weight: inherit;
+  }
+}
+
+@layer utilities {
+  /* Strictly 5 Typography Styles Across Entire Portfolio */
+  .type-display {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 700;
+    line-height: 1.0;
+    letter-spacing: -0.025em;
+    font-size: 38px;
+  }
+
+  @media (min-width: 640px) {
+    .type-display {
+      font-size: 52px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .type-display {
+      font-size: 64px;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .type-display {
+      font-size: 80px;
+    }
+  }
+
+  .type-heading {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    line-height: 1.15;
+    font-size: 36px;
+  }
+
+  .type-title {
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    font-weight: 600;
+    line-height: 1.35;
+    font-size: 20px;
+  }
+
+  .type-body {
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    font-size: 15px;
+  }
+
+  .type-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 500;
+    line-height: 1.4;
+    font-size: 12px;
+  }
+
+  /* 12-Column Grid System with Uniform 16px Gaps */
+  .portfolio-container {
+    width: 100%;
+    max-width: 1360px;
+    margin-inline: auto;
+    padding-inline: 16px;
+  }
+
+  .grid-12 {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  /* Crisp Luminous Monochrome Glow for Hero Display Name */
+  .hero-name-glow {
+    text-shadow:
+      0 0 18px rgba(255, 255, 255, 0.55),
+      0 0 42px rgba(244, 244, 245, 0.35),
+      0 0 88px rgba(244, 244, 245, 0.18);
+  }
+}
+
+/* Custom Monochrome Scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #171A3A;
+  background: #0B0C0E;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #20365F;
+  background: #272A32;
   border-radius: 4px;
-  border: 1px solid #171A3A;
+  border: 1px solid #0B0C0E;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #397C78;
+  background: #52525B;
 }
 
 /* Institutional Tabular Numeric Precision */
@@ -32,52 +122,48 @@
   font-variant-numeric: tabular-nums lining-nums;
 }
 
-/* Subtle Institutional Financial Coordinate Grid */
+/* Subtle Monochrome Coordinate Grid */
 .bg-financial-grid {
   background-size: 44px 44px;
-  background-image: 
-    linear-gradient(to right, rgba(57, 124, 120, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(57, 124, 120, 0.08) 1px, transparent 1px);
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
 }
 
 .bg-financial-dots {
   background-size: 28px 28px;
-  background-image: radial-gradient(rgba(101, 184, 155, 0.12) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
 }
 
-/* Granular Glassmorphism Hierarchy (Tiered Depth System) */
-/* Level 1: Background panels & recessed data zones */
+/* Monochrome Glassmorphism Hierarchy (Tiered Depth System) */
 .glass-level-1 {
-  background: rgba(18, 59, 70, 0.25);
+  background: rgba(18, 20, 24, 0.72);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(57, 124, 120, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-/* Level 2: Primary interactive research dossier cards & feature components */
 .glass-level-2 {
-  background: rgba(23, 26, 58, 0.78);
+  background: rgba(18, 20, 24, 0.84);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(57, 124, 120, 0.28);
-  box-shadow: 0 16px 36px -12px rgba(10, 14, 35, 0.5), 0 0 0 1px rgba(57, 124, 120, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.05);
 }
 
-/* Level 3: Elevated focus modals, sticky overlays & navigation badges */
 .glass-level-3 {
-  background: rgba(18, 59, 70, 0.88);
+  background: rgba(24, 27, 32, 0.92);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(101, 184, 155, 0.4);
-  box-shadow: 0 25px 50px -12px rgba(10, 14, 35, 0.75), 0 0 30px -5px rgba(101, 184, 155, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
 }
 
-/* Standard glass-panel legacy compatibility */
 .glass-panel {
-  background: rgba(23, 26, 58, 0.76);
+  background: rgba(18, 20, 24, 0.82);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(57, 124, 120, 0.26);
+  border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .glass-panel-hover {
@@ -85,9 +171,9 @@
 }
 
 .glass-panel-hover:hover {
-  background: rgba(26, 35, 70, 0.88);
-  border-color: rgba(101, 184, 155, 0.5);
-  box-shadow: 0 20px 40px -10px rgba(18, 59, 70, 0.5), 0 0 25px -2px rgba(101, 184, 155, 0.22);
+  background: rgba(24, 27, 32, 0.92);
+  border-color: rgba(255, 255, 255, 0.24);
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.65);
 }
 
 /* Liquid Light Shimmer for Magnetic Buttons & Featured Cards */
@@ -97,7 +183,7 @@
     opacity: 0;
   }
   20% {
-    opacity: 0.6;
+    opacity: 0.5;
   }
   100% {
     transform: translateX(250%) skewX(-20deg);
@@ -120,9 +206,9 @@
   animation: subtle-shimmer 6s infinite ease-in-out;
 }
 
-/* Accessible Focus States */
+/* Accessible Monochrome Focus States */
 a:focus-visible, button:focus-visible {
-  outline: 2px solid #65B89B;
+  outline: 2px solid #F4F4F5;
   outline-offset: 3px;
 }
 

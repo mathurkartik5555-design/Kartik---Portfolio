@@ -150,7 +150,7 @@ export const App: React.FC = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-finance-base text-finance-mist selection:bg-finance-teal selection:text-white flex flex-col font-sans relative overflow-x-clip">
+    <div className="type-body min-h-screen bg-[#0B0C0E] text-[#F4F4F5] selection:bg-zinc-200 selection:text-[#0B0C0E] flex flex-col relative overflow-x-clip">
 
       {/* Cinematic Institutional Preloader */}
       <AnimatePresence mode="wait">

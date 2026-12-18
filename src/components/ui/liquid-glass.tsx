@@ -21,7 +21,7 @@ export const LiquidGlass: React.FC<LiquidGlassProps> = ({
   className = "",
   intensity = "medium",
   interactive = true,
-  glowColor = "rgba(47, 230, 222, 0.15)",
+  glowColor = "rgba(255, 255, 255, 0.10)",
   ...props
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -37,9 +37,9 @@ export const LiquidGlass: React.FC<LiquidGlassProps> = ({
   }, [interactive]);
 
   const blurMap = {
-    subtle: "backdrop-blur-md bg-finance-petrol/40",
-    medium: "backdrop-blur-xl bg-finance-petrol/60",
-    vibrant: "backdrop-blur-2xl bg-finance-petrol/80",
+    subtle: "backdrop-blur-md bg-[#121418]/50",
+    medium: "backdrop-blur-xl bg-[#121418]/70",
+    vibrant: "backdrop-blur-2xl bg-[#181B20]/85",
   };
 
   return (
@@ -51,7 +51,7 @@ export const LiquidGlass: React.FC<LiquidGlassProps> = ({
         setIsHovered(false);
         setGlintPos({ x: 50, y: 50 });
       }}
-      className={`relative overflow-hidden rounded-2xl border transition-all duration-300 ${blurMap[intensity]} border-white/10 hover:border-finance-teal/40 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)] ${className}`}
+      className={`relative overflow-hidden rounded-2xl border transition-all duration-300 ${blurMap[intensity]} border-white/10 hover:border-white/25 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)] ${className}`}
       {...props}
     >
       {/* Specular Liquid Light Refraction Layer */}

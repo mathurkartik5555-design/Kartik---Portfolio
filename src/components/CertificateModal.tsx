@@ -15,7 +15,6 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({ certificate,
   useEffect(() => {
     if (!certificate) return;
 
-    // Handle Escape key & trap keyboard focus
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         onClose();
@@ -77,7 +76,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({ certificate,
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.28, ease: 'easeInOut' }}
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-6 bg-finance-base/90 backdrop-blur-2xl"
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-6 bg-[#0B0C0E]/90 backdrop-blur-2xl"
           onClick={(e) => {
             if (e.target === e.currentTarget) onClose();
           }}
@@ -97,40 +96,41 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({ certificate,
               damping: 26,
               mass: 0.5,
             }}
-            className="relative w-full max-w-4xl max-h-[90vh] sm:max-h-[92vh] bg-gradient-to-b from-finance-petrol/95 via-finance-indigo/95 to-finance-base/98 border-t sm:border border-finance-teal/40 rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col"
+            className="relative w-full max-w-4xl max-h-[90vh] sm:max-h-[92vh] bg-[#121418] border-t sm:border border-white/15 rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col"
           >
             {/* Mobile Drag Handle Indicator */}
-            <div className="w-12 h-1.5 bg-finance-teal/50 rounded-full mx-auto my-2.5 sm:hidden" />
+            <div className="w-12 h-1.5 bg-white/30 rounded-full mx-auto my-2.5 sm:hidden" />
 
             {/* Modal Header */}
-            <div className="flex items-center justify-between px-5 sm:px-7 py-4 border-b border-finance-teal/30 bg-finance-base/80">
-              <div className="pr-4">
-                <div className="text-[11px] font-mono text-finance-jade uppercase tracking-[0.16em] flex items-center gap-1.5 mb-1 font-semibold">
-                  <ShieldCheck className="w-3.5 h-3.5 text-finance-jade" />
-                  <span>Archival Credential Record · {certificate.issuer}</span>
+            <div className="flex items-center justify-between gap-4 px-5 sm:px-7 py-4 border-b border-white/15 bg-[#0B0C0E]">
+              <div className="pr-4 min-w-0 space-y-4">
+                <div className="type-label text-[#A1A1AA] uppercase tracking-[0.16em] flex items-center gap-2">
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#F4F4F5] shrink-0" />
+                  <span className="truncate">Archival Credential Record · {certificate.issuer}</span>
                 </div>
-                <h3 id="cert-modal-title" className="font-display font-bold text-base sm:text-xl text-white truncate">
+                <h3 id="cert-modal-title" className="type-title text-white truncate">
                   {certificate.title}
                 </h3>
               </div>
 
-              <div className="flex items-center gap-2 shrink-0">
+              <div className="flex items-center gap-4 shrink-0">
                 {certificate.pdfDownload && (
                   <a
                     href={certificate.pdfDownload}
                     download
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-mono font-medium text-finance-mist hover:text-white bg-finance-petrol/70 hover:bg-finance-teal/35 border border-finance-teal/35 rounded-xl transition-all"
+                    className="type-label inline-flex items-center gap-2 px-3.5 py-2 text-[#F4F4F5] hover:text-white bg-[#181B20] hover:bg-[#272A32] border border-white/15 rounded-xl transition-all"
                     title="Download Official Certificate Document (PDF)"
                   >
-                    <Download className="w-3.5 h-3.5 text-finance-jade" />
+                    <Download className="w-3.5 h-3.5 text-[#F4F4F5]" />
                     <span className="hidden sm:inline">PDF</span>
                   </a>
                 )}
 
                 <button
                   ref={closeBtnRef}
+                  type="button"
                   onClick={onClose}
-                  className="p-2.5 text-finance-mist hover:text-white bg-finance-petrol/70 hover:bg-finance-teal/35 border border-finance-teal/35 rounded-xl transition-all focus:outline-none focus:ring-2 focus:ring-finance-jade min-h-[44px] min-w-[44px] flex items-center justify-center"
+                  className="p-2.5 text-[#F4F4F5] hover:text-white bg-[#181B20] hover:bg-[#272A32] border border-white/15 rounded-xl transition-all focus:outline-none focus:ring-2 focus:ring-white/40 min-h-[44px] min-w-[44px] flex items-center justify-center"
                   aria-label="Close modal (Escape or Swipe Down)"
                 >
                   <X className="w-5 h-5" />
@@ -139,134 +139,135 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({ certificate,
             </div>
 
             {/* Modal Scrollable Body */}
-            <div className="p-5 sm:p-7 overflow-y-auto space-y-6">
-              
+            <div className="p-5 sm:p-7 overflow-y-auto space-y-4">
               {/* Metadata Highlights Bar with Tabular Figures */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5 bg-finance-base/80 p-4 rounded-2xl border border-finance-teal/25 text-xs tabular-nums">
-                <div>
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-finance-lavender">Issuing Authority</span>
-                  <div className="font-semibold text-white truncate mt-1">{certificate.issuer}</div>
+              <div className="grid-12 bg-[#0B0C0E] p-4 rounded-2xl border border-white/15 tabular-nums">
+                <div className="col-span-6 sm:col-span-3 space-y-4">
+                  <span className="type-label uppercase tracking-wider text-[#71717A] block">Issuing Authority</span>
+                  <div className="type-body text-white truncate">{certificate.issuer}</div>
                 </div>
-                <div>
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-finance-lavender">Status</span>
-                  <div className="font-semibold text-finance-jade mt-1 flex items-center gap-1">
-                    <CheckCircle2 className="w-3.5 h-3.5" />
-                    <span>{certificate.status}</span>
+                <div className="col-span-6 sm:col-span-3 space-y-4">
+                  <span className="type-label uppercase tracking-wider text-[#71717A] block">Status</span>
+                  <div className="type-body text-[#F4F4F5] flex items-center gap-2">
+                    <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                    <span className="truncate">{certificate.status}</span>
                   </div>
                 </div>
-                <div>
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-finance-lavender">Official Score</span>
-                  <div className="font-semibold text-finance-brass mt-1 font-mono">
+                <div className="col-span-6 sm:col-span-3 space-y-4">
+                  <span className="type-label uppercase tracking-wider text-[#71717A] block">Official Score</span>
+                  <div className="type-label text-[#F4F4F5]">
                     {certificate.score ? certificate.score : 'Certified'}
                   </div>
                 </div>
-                <div>
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-finance-lavender">Issue / Validity</span>
-                  <div className="font-semibold text-white mt-1 truncate font-mono">
+                <div className="col-span-6 sm:col-span-3 space-y-4">
+                  <span className="type-label uppercase tracking-wider text-[#71717A] block">Issue / Validity</span>
+                  <div className="type-label text-white truncate">
                     {certificate.validUntil ? `Valid to ${certificate.validUntil}` : certificate.issueDate}
                   </div>
                 </div>
               </div>
 
               {/* High-Resolution Certificate Archival View */}
-              <div className="relative rounded-2xl overflow-hidden border border-finance-teal/35 bg-finance-base/95 flex items-center justify-center p-3 sm:p-5 shadow-inner">
-                <img
-                  src={certificate.imagePreview}
-                  alt={`${certificate.title} issued to Kartik Mathur`}
-                  className="max-h-[45vh] sm:max-h-[52vh] w-auto object-contain rounded-xl shadow-lg border border-finance-teal/25"
-                  loading="lazy"
-                />
-              </div>
+              {certificate.imagePreview && (
+                <div className="relative rounded-2xl overflow-hidden border border-white/15 bg-[#0B0C0E] flex items-center justify-center p-4">
+                  <img
+                    src={certificate.imagePreview}
+                    alt={`${certificate.title} issued to Kartik Mathur`}
+                    className="max-h-[45vh] sm:max-h-[52vh] w-auto object-contain rounded-xl border border-white/15"
+                    loading="lazy"
+                  />
+                </div>
+              )}
 
               {/* Special AmplifyME Simulation Results Dashboard */}
               {certificate.id === 'cfa-investing-simulator' && (
-                <div className="p-5 sm:p-6 rounded-2xl bg-finance-base/90 border border-finance-teal/35 space-y-5">
-                  <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 border-b border-finance-teal/25">
-                    <div>
-                      <div className="text-[11px] font-mono text-finance-jade uppercase tracking-wider font-semibold">
+                <div className="p-5 sm:p-6 rounded-2xl bg-[#0B0C0E] border border-white/15 space-y-4">
+                  <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-white/15">
+                    <div className="space-y-4">
+                      <div className="type-label text-[#A1A1AA] uppercase tracking-wider">
                         Simulation Performance Results · 91 Participants
                       </div>
-                      <div className="text-sm sm:text-base font-display font-bold text-white">
+                      <div className="type-title text-white">
                         CFA Institute ICAN Challenge — AmplifyME Benchmark Results
                       </div>
                     </div>
-                    <div className="flex flex-wrap items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-4">
                       <a
                         href="/assets/certificates/AmplifyME_Asset_Management_Results.pdf"
                         download="Kartik_Mathur_AmplifyME_Asset_Management.pdf"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-finance-petrol text-xs font-mono text-finance-mist hover:text-white border border-finance-teal/30 hover:border-finance-jade/50 transition-all"
+                        className="type-label inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#181B20] text-[#F4F4F5] hover:text-white border border-white/15 hover:border-white/30 transition-all"
                       >
-                        <Download className="w-3.5 h-3.5 text-finance-jade" />
+                        <Download className="w-3.5 h-3.5 text-[#F4F4F5]" />
                         <span>Asset Mgmt PDF</span>
                       </a>
                       <a
                         href="/assets/certificates/AmplifyME_Investment_Bank_Results.pdf"
                         download="Kartik_Mathur_AmplifyME_Investment_Bank.pdf"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-finance-petrol text-xs font-mono text-finance-mist hover:text-white border border-finance-teal/30 hover:border-finance-brass/50 transition-all"
+                        className="type-label inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#181B20] text-[#F4F4F5] hover:text-white border border-white/15 hover:border-white/30 transition-all"
                       >
-                        <Download className="w-3.5 h-3.5 text-finance-brass" />
+                        <Download className="w-3.5 h-3.5 text-[#F4F4F5]" />
                         <span>Investment Bank PDF</span>
                       </a>
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="grid-12">
                     {/* Sell-Side Card */}
-                    <div className="p-4 rounded-xl bg-finance-petrol/60 border border-finance-teal/30 space-y-3">
-                      <div className="flex items-center justify-between">
-                        <span className="text-xs font-mono uppercase tracking-wider text-finance-teal font-semibold">
+                    <div className="col-span-12 md:col-span-6 p-4 rounded-xl bg-[#181B20] border border-white/15 space-y-4">
+                      <div className="flex items-center justify-between gap-4">
+                        <span className="type-label uppercase tracking-wider text-[#A1A1AA]">
                           Sell-Side · Investment Banking
                         </span>
-                        <span className="text-xs font-mono font-bold text-finance-jade bg-finance-base/80 px-2.5 py-0.5 rounded border border-finance-teal/30">
+                        <span className="type-label text-[#F4F4F5] bg-[#0B0C0E] px-2.5 py-0.5 rounded border border-white/15">
                           Role Score: 56%
                         </span>
                       </div>
-                      <div className="grid grid-cols-2 gap-2 text-xs font-mono">
-                        <div className="bg-finance-base/70 p-2.5 rounded-lg border border-finance-teal/20">
-                          <span className="text-finance-lavender text-[10px] block">Flow Execution (FFC)</span>
-                          <span className="text-white font-bold text-sm text-finance-jade">100%</span>
+                      <div className="grid-12">
+                        <div className="col-span-6 bg-[#0B0C0E] p-3 rounded-lg border border-white/15 space-y-4">
+                          <span className="type-label text-[#71717A] block">Flow Execution (FFC)</span>
+                          <span className="type-body text-white">100%</span>
                         </div>
-                        <div className="bg-finance-base/70 p-2.5 rounded-lg border border-finance-teal/20">
-                          <span className="text-finance-lavender text-[10px] block">Fat Finger Errors</span>
-                          <span className="text-white font-bold text-sm text-finance-jade">0% (Zero)</span>
+                        <div className="col-span-6 bg-[#0B0C0E] p-3 rounded-lg border border-white/15 space-y-4">
+                          <span className="type-label text-[#71717A] block">Fat Finger Errors</span>
+                          <span className="type-body text-white">0% (Zero)</span>
                         </div>
-                        <div className="bg-finance-base/70 p-2.5 rounded-lg border border-finance-teal/20">
-                          <span className="text-finance-lavender text-[10px] block">Commission Generated</span>
-                          <span className="text-white font-bold text-sm text-finance-brass">$51,350</span>
+                        <div className="col-span-6 bg-[#0B0C0E] p-3 rounded-lg border border-white/15 space-y-4">
+                          <span className="type-label text-[#71717A] block">Commission Generated</span>
+                          <span className="type-body text-white">$51,350</span>
                         </div>
-                        <div className="bg-finance-base/70 p-2.5 rounded-lg border border-finance-teal/20">
-                          <span className="text-finance-lavender text-[10px] block">Trades Executed</span>
-                          <span className="text-white font-bold text-sm">76 Orders</span>
+                        <div className="col-span-6 bg-[#0B0C0E] p-3 rounded-lg border border-white/15 space-y-4">
+                          <span className="type-label text-[#71717A] block">Trades Executed</span>
+                          <span className="type-body text-white">76 Orders</span>
                         </div>
                       </div>
                     </div>
 
                     {/* Buy-Side Card */}
-                    <div className="p-4 rounded-xl bg-finance-petrol/60 border border-finance-teal/30 space-y-3">
-                      <div className="flex items-center justify-between">
-                        <span className="text-xs font-mono uppercase tracking-wider text-finance-brass font-semibold">
+                    <div className="col-span-12 md:col-span-6 p-4 rounded-xl bg-[#181B20] border border-white/15 space-y-4">
+                      <div className="flex items-center justify-between gap-4">
+                        <span className="type-label uppercase tracking-wider text-[#A1A1AA]">
                           Buy-Side · Asset Management
                         </span>
-                        <span className="text-xs font-mono font-bold text-finance-brass bg-finance-base/80 px-2.5 py-0.5 rounded border border-finance-teal/30">
+                        <span className="type-label text-[#F4F4F5] bg-[#0B0C0E] px-2.5 py-0.5 rounded border border-white/15">
                           Role Score: 44%
                         </span>
                       </div>
-                      <div className="grid grid-cols-2 gap-2 text-xs font-mono">
-                        <div className="bg-finance-base/70 p-2.5 rounded-lg border border-finance-teal/20">
-                          <span className="text-finance-lavender text-[10px] block">Portfolio Book Value</span>
-                          <span className="text-white font-bold text-sm text-finance-jade">$19.80M</span>
+                      <div className="grid-12">
+                        <div className="col-span-6 bg-[#0B0C0E] p-3 rounded-lg border border-white/15 space-y-4">
+                          <span className="type-label text-[#71717A] block">Portfolio Book Value</span>
+                          <span className="type-body text-white">$19.80M</span>
                         </div>
-                        <div className="bg-finance-base/70 p-2.5 rounded-lg border border-finance-teal/20">
-                          <span className="text-finance-lavender text-[10px] block">Risk Mgmt (BSRM)</span>
-                          <span className="text-white font-bold text-sm text-finance-jade">68%</span>
+                        <div className="col-span-6 bg-[#0B0C0E] p-3 rounded-lg border border-white/15 space-y-4">
+                          <span className="type-label text-[#71717A] block">Risk Mgmt (BSRM)</span>
+                          <span className="type-body text-white">68%</span>
                         </div>
-                        <div className="bg-finance-base/70 p-2.5 rounded-lg border border-finance-teal/20">
-                          <span className="text-finance-lavender text-[10px] block">Allocation Strategy</span>
-                          <span className="text-white font-bold text-xs">50.7% Cash / 49.3% Eq</span>
+                        <div className="col-span-6 bg-[#0B0C0E] p-3 rounded-lg border border-white/15 space-y-4">
+                          <span className="type-label text-[#71717A] block">Allocation Strategy</span>
+                          <span className="type-label text-white block">50.7% Cash / 49.3% Eq</span>
                         </div>
-                        <div className="bg-finance-base/70 p-2.5 rounded-lg border border-finance-teal/20">
-                          <span className="text-finance-lavender text-[10px] block">Traded Equities</span>
-                          <span className="text-white font-bold text-xs truncate">MSFT, BP, HSBC, BABA, VW</span>
+                        <div className="col-span-6 bg-[#0B0C0E] p-3 rounded-lg border border-white/15 space-y-4">
+                          <span className="type-label text-[#71717A] block">Traded Equities</span>
+                          <span className="type-label text-white block truncate">MSFT, BP, HSBC, BABA, VW</span>
                         </div>
                       </div>
                     </div>
@@ -276,24 +277,24 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({ certificate,
 
               {/* Description & Competencies Covered */}
               <div className="space-y-4">
-                <div>
-                  <h4 className="text-xs font-mono uppercase tracking-[0.16em] text-finance-lavender mb-1.5 font-semibold">
-                    Curriculum & Credential Scope
+                <div className="space-y-4">
+                  <h4 className="type-label uppercase tracking-[0.16em] text-[#A1A1AA]">
+                    Curriculum &amp; Credential Scope
                   </h4>
-                  <p className="text-sm text-finance-mist/90 leading-relaxed font-sans">
+                  <p className="type-body text-[#F4F4F5]">
                     {certificate.credentialDescription}
                   </p>
                 </div>
 
-                <div>
-                  <div className="text-xs font-mono uppercase tracking-[0.16em] text-finance-lavender mb-2 font-semibold">
-                    Core Evaluated Competencies & Modules:
+                <div className="space-y-4">
+                  <div className="type-label uppercase tracking-[0.16em] text-[#A1A1AA]">
+                    Core Evaluated Competencies &amp; Modules:
                   </div>
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex flex-wrap gap-4">
                     {certificate.topics.map((topic) => (
                       <span
                         key={topic}
-                        className="text-xs px-3 py-1 rounded-lg bg-finance-petrol/70 text-finance-mist border border-finance-teal/30 font-mono"
+                        className="type-label px-3 py-1 rounded-lg bg-[#181B20] text-[#F4F4F5] border border-white/15"
                       >
                         {topic}
                       </span>
@@ -303,15 +304,13 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({ certificate,
               </div>
 
               {/* Regulatory Privacy Note */}
-              <div className="text-[11px] font-mono text-finance-lavender/70 border-t border-finance-teal/25 pt-4 flex items-center gap-2.5">
-                <ShieldCheck className="w-4 h-4 text-finance-jade shrink-0" />
+              <div className="type-label text-[#71717A] border-t border-white/15 pt-4 flex items-center gap-2">
+                <ShieldCheck className="w-4 h-4 text-[#A1A1AA] shrink-0" />
                 <span>
                   Regulatory Privacy Notice: In accordance with Indian securities compliance guidelines, personal identifiers (PAN and full registration serial numbers) are masked from public display.
                 </span>
               </div>
-
             </div>
-
           </motion.div>
         </motion.div>
       )}

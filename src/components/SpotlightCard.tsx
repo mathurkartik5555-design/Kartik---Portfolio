@@ -19,7 +19,7 @@ interface SpotlightCardProps {
 export const SpotlightCard: React.FC<SpotlightCardProps> = ({
   children,
   className = '',
-  spotlightColor = 'rgba(101, 184, 155, 0.16)', // Default jade sheen
+  spotlightColor = 'rgba(255, 255, 255, 0.08)', // Neutral monochrome sheen
   spotlightSize = 380,
   enableTilt = false,
   maxTilt = 5,

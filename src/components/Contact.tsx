@@ -1,12 +1,10 @@
 import React, { useState } from 'react';
-import { Mail, Phone, Linkedin, Github, Copy, Check, ArrowUpRight, Send, MessageSquare, CheckCircle2 } from 'lucide-react';
+import { Mail, Phone, Linkedin, Github, Copy, Check, ArrowUpRight, Send } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 import { SpotlightCard } from './SpotlightCard';
-import { MagneticButton } from './MagneticButton';
 import { RadialGlowButton } from './RadialGlowButton';
 import { ScrollDissolveReveal } from './ScrollDissolveReveal';
 import { SocialFlipButton } from './SocialFlipButton';
-import { LiquidGlass } from './LiquidGlass';
 import { ParallaxDataLayer } from './ParallaxDataLayer';
 
 export const Contact: React.FC = () => {
@@ -20,57 +18,53 @@ export const Contact: React.FC = () => {
   };
 
   return (
-    <section id="contact" className="py-32 sm:py-40 bg-gradient-to-b from-finance-base via-finance-indigo/90 to-finance-base relative border-t border-finance-teal/25 overflow-hidden">
-      {/* Background ambient lighting & parallax data */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-finance-petrol/25 blur-3xl pointer-events-none" />
-      <div className="absolute -top-24 right-10 w-96 h-96 rounded-full bg-finance-jade/5 blur-3xl pointer-events-none" />
+    <section id="contact" className="py-24 sm:py-32 bg-[#0B0C0E] relative border-t border-white/15 overflow-hidden">
       <ParallaxDataLayer speed={0.1} />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-
-        <div className="max-w-4xl mx-auto">
-
-          {/* Header with ScrollDissolveReveal */}
-          <ScrollDissolveReveal className="text-center mb-20 sm:mb-24">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-finance-petrol/70 border border-finance-teal/30 text-xs font-mono uppercase tracking-[0.2em] text-finance-jade mb-5 font-semibold">
-              <span className="w-1.5 h-1.5 rounded-full bg-finance-jade animate-pulse" />
+      <div className="portfolio-container relative z-10 space-y-4">
+        {/* Header */}
+        <div className="grid-12 mb-12">
+          <ScrollDissolveReveal className="col-span-12 text-center space-y-4">
+            <div className="type-label inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#181B20] border border-white/15 uppercase tracking-[0.2em] text-[#F4F4F5]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#F4F4F5] animate-pulse" />
               <span>Direct Professional Outreach</span>
             </div>
 
-            <h2 className="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl text-white tracking-tight leading-[1.08] mb-6">
+            <h2 className="type-heading text-white tracking-tight">
               Let’s discuss research, markets, and opportunities.
             </h2>
 
-            <p className="text-base sm:text-xl text-finance-mist/90 max-w-2xl mx-auto leading-relaxed font-sans">
+            <p className="type-body text-[#A1A1AA] max-w-2xl mx-auto">
               Open to equity research and private equity internship opportunities, financial modeling collaborations, and high-conviction investment research discussions.
             </p>
           </ScrollDissolveReveal>
+        </div>
 
-          {/* Contact Methods Cards Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-16">
-
-            {/* Email Card */}
+        {/* Contact Methods Cards Grid */}
+        <div className="grid-12 mb-12">
+          {/* Email Card */}
+          <div className="col-span-12 sm:col-span-6">
             <SpotlightCard
               enableTilt
               maxTilt={4}
               glassLevel="2"
-              spotlightColor="rgba(101, 184, 155, 0.16)"
-              className="rounded-3xl cursor-pointer"
+              spotlightColor="rgba(255, 255, 255, 0.08)"
+              className="rounded-2xl cursor-pointer bg-[#121418] border border-white/15 hover:border-white/30 h-full"
               onClick={() => {
                 window.location.href = `mailto:${personal.email}`;
               }}
             >
-              <div className="p-7 sm:p-8 flex items-center justify-between group">
-                <div className="flex items-center gap-4">
-                  <div className="w-14 h-14 rounded-2xl bg-finance-petrol/80 border border-finance-teal/30 flex items-center justify-center text-finance-jade shrink-0 group-hover:scale-105 group-hover:border-finance-jade transition-all shadow-sm">
-                    <Mail className="w-6 h-6" />
+              <div className="p-6 sm:p-8 flex items-center justify-between gap-4 group">
+                <div className="flex items-center gap-4 min-w-0">
+                  <div className="w-12 h-12 rounded-xl bg-[#181B20] border border-white/15 flex items-center justify-center text-[#F4F4F5] shrink-0 group-hover:border-white/30 transition-all">
+                    <Mail className="w-5 h-5" />
                   </div>
-                  <div>
-                    <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-finance-lavender font-semibold">Official Email</div>
+                  <div className="min-w-0 space-y-4">
+                    <div className="type-label uppercase tracking-[0.16em] text-[#A1A1AA]">Official Email</div>
                     <a
                       href={`mailto:${personal.email}`}
                       onClick={(e) => e.stopPropagation()}
-                      className="text-sm sm:text-base font-semibold text-white hover:text-finance-jade transition-colors break-all"
+                      className="type-body text-white hover:text-[#F4F4F5] transition-colors break-all block"
                     >
                       {personal.email}
                     </a>
@@ -83,41 +77,43 @@ export const Contact: React.FC = () => {
                     e.stopPropagation();
                     handleCopy(personal.email, 'email');
                   }}
-                  className="p-3 rounded-xl bg-finance-petrol/80 hover:bg-finance-teal/40 border border-finance-teal/30 text-finance-mist hover:text-white transition-all min-h-[44px] min-w-[44px] flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-finance-jade ml-2 z-20 relative"
+                  className="p-3 rounded-xl bg-[#181B20] hover:bg-[#272A32] border border-white/15 text-[#F4F4F5] hover:text-white transition-all min-h-[44px] min-w-[44px] flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-white/40 shrink-0 z-20 relative"
                   title="Copy email address"
                   aria-label="Copy email address"
                 >
                   {copiedField === 'email' ? (
-                    <Check className="w-4 h-4 text-finance-jade" />
+                    <Check className="w-4 h-4 text-[#F4F4F5]" />
                   ) : (
                     <Copy className="w-4 h-4" />
                   )}
                 </button>
               </div>
             </SpotlightCard>
+          </div>
 
-            {/* Phone Card */}
+          {/* Phone Card */}
+          <div className="col-span-12 sm:col-span-6">
             <SpotlightCard
               enableTilt
               maxTilt={4}
               glassLevel="2"
-              spotlightColor="rgba(57, 124, 120, 0.16)"
-              className="rounded-3xl cursor-pointer"
+              spotlightColor="rgba(255, 255, 255, 0.08)"
+              className="rounded-2xl cursor-pointer bg-[#121418] border border-white/15 hover:border-white/30 h-full"
               onClick={() => {
                 window.location.href = `tel:${personal.phone.replace(/\s+/g, '')}`;
               }}
             >
-              <div className="p-7 sm:p-8 flex items-center justify-between group">
-                <div className="flex items-center gap-4">
-                  <div className="w-14 h-14 rounded-2xl bg-finance-petrol/80 border border-finance-teal/30 flex items-center justify-center text-finance-teal shrink-0 group-hover:scale-105 group-hover:border-finance-teal transition-all shadow-sm">
-                    <Phone className="w-6 h-6" />
+              <div className="p-6 sm:p-8 flex items-center justify-between gap-4 group">
+                <div className="flex items-center gap-4 min-w-0">
+                  <div className="w-12 h-12 rounded-xl bg-[#181B20] border border-white/15 flex items-center justify-center text-[#F4F4F5] shrink-0 group-hover:border-white/30 transition-all">
+                    <Phone className="w-5 h-5" />
                   </div>
-                  <div>
-                    <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-finance-lavender font-semibold">Direct Telephone</div>
+                  <div className="min-w-0 space-y-4">
+                    <div className="type-label uppercase tracking-[0.16em] text-[#A1A1AA]">Direct Telephone</div>
                     <a
                       href={`tel:${personal.phone.replace(/\s+/g, '')}`}
                       onClick={(e) => e.stopPropagation()}
-                      className="text-sm sm:text-base font-semibold text-white hover:text-finance-jade transition-colors tabular-nums"
+                      className="type-body text-white hover:text-[#F4F4F5] transition-colors tabular-nums block"
                     >
                       {personal.phoneDisplay}
                     </a>
@@ -130,150 +126,155 @@ export const Contact: React.FC = () => {
                     e.stopPropagation();
                     handleCopy(personal.phone, 'phone');
                   }}
-                  className="p-3 rounded-xl bg-finance-petrol/80 hover:bg-finance-teal/40 border border-finance-teal/30 text-finance-mist hover:text-white transition-all min-h-[44px] min-w-[44px] flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-finance-jade ml-2 z-20 relative"
+                  className="p-3 rounded-xl bg-[#181B20] hover:bg-[#272A32] border border-white/15 text-[#F4F4F5] hover:text-white transition-all min-h-[44px] min-w-[44px] flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-white/40 shrink-0 z-20 relative"
                   title="Copy telephone number"
                   aria-label="Copy telephone number"
                 >
                   {copiedField === 'phone' ? (
-                    <Check className="w-4 h-4 text-finance-jade" />
+                    <Check className="w-4 h-4 text-[#F4F4F5]" />
                   ) : (
                     <Copy className="w-4 h-4" />
                   )}
                 </button>
               </div>
             </SpotlightCard>
+          </div>
 
-            {/* LinkedIn Card */}
+          {/* LinkedIn Card */}
+          <div className="col-span-12 sm:col-span-6">
             <SpotlightCard
               enableTilt
               maxTilt={4}
               glassLevel="2"
-              spotlightColor="rgba(197, 164, 109, 0.16)"
-              className="rounded-3xl cursor-pointer"
+              spotlightColor="rgba(255, 255, 255, 0.08)"
+              className="rounded-2xl cursor-pointer bg-[#121418] border border-white/15 hover:border-white/30 h-full"
               onClick={() => {
                 window.open(personal.linkedin, '_blank', 'noopener,noreferrer');
               }}
             >
-              <div className="p-7 sm:p-8 flex items-center justify-between group min-h-[44px]">
-                <div className="flex items-center gap-4">
-                  <div className="w-14 h-14 rounded-2xl bg-finance-petrol/80 border border-finance-teal/30 flex items-center justify-center text-finance-brass shrink-0 group-hover:scale-105 group-hover:border-finance-brass transition-all shadow-sm">
-                    <Linkedin className="w-6 h-6" />
+              <div className="p-6 sm:p-8 flex items-center justify-between gap-4 group min-h-[44px]">
+                <div className="flex items-center gap-4 min-w-0">
+                  <div className="w-12 h-12 rounded-xl bg-[#181B20] border border-white/15 flex items-center justify-center text-[#F4F4F5] shrink-0 group-hover:border-white/30 transition-all">
+                    <Linkedin className="w-5 h-5" />
                   </div>
-                  <div>
-                    <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-finance-lavender font-semibold">Professional Network</div>
+                  <div className="min-w-0 space-y-4">
+                    <div className="type-label uppercase tracking-[0.16em] text-[#A1A1AA]">Professional Network</div>
                     <a
                       href={personal.linkedin}
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={(e) => e.stopPropagation()}
-                      className="text-sm sm:text-base font-semibold text-white group-hover:text-finance-jade transition-colors"
+                      className="type-body text-white group-hover:text-[#F4F4F5] transition-colors block truncate"
                     >
                       in/kartik-mathur-finance
                     </a>
                   </div>
                 </div>
-                <ArrowUpRight className="w-5 h-5 text-finance-mist/60 group-hover:text-white transform group-hover:translate-x-1.5 group-hover:-translate-y-1.5 transition-all" />
+                <ArrowUpRight className="w-5 h-5 text-[#A1A1AA] group-hover:text-white transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-all shrink-0" />
               </div>
             </SpotlightCard>
+          </div>
 
-            {/* GitHub Card */}
+          {/* GitHub Card */}
+          <div className="col-span-12 sm:col-span-6">
             <SpotlightCard
               enableTilt
               maxTilt={4}
               glassLevel="2"
-              spotlightColor="rgba(183, 185, 214, 0.16)"
-              className="rounded-3xl cursor-pointer"
+              spotlightColor="rgba(255, 255, 255, 0.08)"
+              className="rounded-2xl cursor-pointer bg-[#121418] border border-white/15 hover:border-white/30 h-full"
               onClick={() => {
                 window.open(personal.github, '_blank', 'noopener,noreferrer');
               }}
             >
-              <div className="p-7 sm:p-8 flex items-center justify-between group min-h-[44px]">
-                <div className="flex items-center gap-4">
-                  <div className="w-14 h-14 rounded-2xl bg-finance-petrol/80 border border-finance-teal/30 flex items-center justify-center text-finance-mist shrink-0 group-hover:scale-105 group-hover:border-white transition-all shadow-sm">
-                    <Github className="w-6 h-6" />
+              <div className="p-6 sm:p-8 flex items-center justify-between gap-4 group min-h-[44px]">
+                <div className="flex items-center gap-4 min-w-0">
+                  <div className="w-12 h-12 rounded-xl bg-[#181B20] border border-white/15 flex items-center justify-center text-[#F4F4F5] shrink-0 group-hover:border-white/30 transition-all">
+                    <Github className="w-5 h-5" />
                   </div>
-                  <div>
-                    <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-finance-lavender font-semibold">Code & Repositories</div>
+                  <div className="min-w-0 space-y-4">
+                    <div className="type-label uppercase tracking-[0.16em] text-[#A1A1AA]">Code &amp; Repositories</div>
                     <a
                       href={personal.github}
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={(e) => e.stopPropagation()}
-                      className="text-sm sm:text-base font-semibold text-white group-hover:text-finance-jade transition-colors"
+                      className="type-body text-white group-hover:text-[#F4F4F5] transition-colors block truncate"
                     >
                       github.com/mathurkartik5555-design
                     </a>
                   </div>
                 </div>
-                <ArrowUpRight className="w-5 h-5 text-finance-mist/60 group-hover:text-white transform group-hover:translate-x-1.5 group-hover:-translate-y-1.5 transition-all" />
+                <ArrowUpRight className="w-5 h-5 text-[#A1A1AA] group-hover:text-white transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-all shrink-0" />
               </div>
             </SpotlightCard>
-
           </div>
-
-          {/* Quick Direct Email Launcher Banner */}
-          <SpotlightCard
-            glassLevel="3"
-            spotlightColor="rgba(101, 184, 155, 0.22)"
-            className="rounded-3xl p-8 sm:p-12 text-center shadow-2xl relative overflow-hidden"
-          >
-            <div className="max-w-xl mx-auto relative z-10">
-              <h3 className="font-display font-bold text-2xl sm:text-3xl text-white mb-3">
-                Have an equity research opening or project discussion?
-              </h3>
-              <p className="text-sm text-finance-mist/85 mb-8 font-sans leading-relaxed">
-                Connect directly with Kartik Mathur with pre-configured research context and role discussion notes.
-              </p>
-
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
-                <RadialGlowButton
-                  href={`mailto:${personal.email}?subject=Equity%20Research%20Opportunity%20-%20Kartik%20Mathur&body=Hi%20Kartik,%0D%0A%0D%0AI%20reviewed%20your%20equity%20research%20portfolio%20and%20VRL%20Logistics%20initiating%20coverage%20report.%20I%20would%20like%20to%20connect%20with%20you%20regarding...`}
-                  className="w-full sm:w-auto !py-4 !px-8 flex items-center justify-center gap-2.5 text-sm font-semibold text-white shadow-xl"
-                >
-                  <Send className="w-4 h-4 text-finance-jade" />
-                  <span>Send Direct Email to Kartik Mathur</span>
-                </RadialGlowButton>
-              </div>
-
-              {/* Quick 3D Social Flip Channels */}
-              <div className="flex flex-col items-center justify-center gap-2.5 pt-6 border-t border-finance-teal/20">
-                <span className="text-[11px] font-mono uppercase tracking-widest text-finance-lavender/75">
-                  Instant Professional Channels
-                </span>
-                <SocialFlipButton
-                  items={[
-                    {
-                      letter: "In",
-                      icon: <Linkedin className="w-4 h-4 text-white" />,
-                      label: "LinkedIn",
-                      href: personal.linkedin,
-                    },
-                    {
-                      letter: "Gh",
-                      icon: <Github className="w-4 h-4 text-white" />,
-                      label: "GitHub",
-                      href: personal.github,
-                    },
-                    {
-                      letter: "Em",
-                      icon: <Mail className="w-4 h-4 text-white" />,
-                      label: "Email",
-                      href: `mailto:${personal.email}`,
-                    },
-                    {
-                      letter: "Ph",
-                      icon: <Phone className="w-4 h-4 text-white" />,
-                      label: "Phone",
-                      href: `tel:${personal.phone}`,
-                    },
-                  ]}
-                />
-              </div>
-            </div>
-          </SpotlightCard>
-
         </div>
 
+        {/* Quick Direct Email Launcher Banner */}
+        <div className="grid-12">
+          <div className="col-span-12">
+            <SpotlightCard
+              glassLevel="3"
+              spotlightColor="rgba(255, 255, 255, 0.08)"
+              className="rounded-2xl p-8 sm:p-12 text-center relative overflow-hidden bg-[#121418] border border-white/15"
+            >
+              <div className="max-w-xl mx-auto relative z-10 space-y-4">
+                <h3 className="type-title text-white">
+                  Have an equity research opening or project discussion?
+                </h3>
+                <p className="type-body text-[#A1A1AA]">
+                  Connect directly with Kartik Mathur with pre-configured research context and role discussion notes.
+                </p>
+
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-4 py-2">
+                  <RadialGlowButton
+                    href={`mailto:${personal.email}?subject=Equity%20Research%20Opportunity%20-%20Kartik%20Mathur&body=Hi%20Kartik,%0D%0A%0D%0AI%20reviewed%20your%20equity%20research%20portfolio%20and%20VRL%20Logistics%20initiating%20coverage%20report.%20I%20would%20like%20to%20connect%20with%20you%20regarding...`}
+                    className="type-body w-full sm:w-auto py-4 px-8 flex items-center justify-center gap-2 bg-[#1E2128] hover:bg-[#272A32] text-[#F4F4F5] border border-white/15 rounded-xl"
+                  >
+                    <Send className="w-4 h-4 text-[#F4F4F5]" />
+                    <span>Send Direct Email to Kartik Mathur</span>
+                  </RadialGlowButton>
+                </div>
+
+                {/* Quick 3D Social Flip Channels */}
+                <div className="flex flex-col items-center justify-center gap-4 pt-6 border-t border-white/15">
+                  <span className="type-label uppercase tracking-widest text-[#71717A]">
+                    Instant Professional Channels
+                  </span>
+                  <SocialFlipButton
+                    items={[
+                      {
+                        letter: 'In',
+                        icon: <Linkedin className="w-4 h-4 text-[#F4F4F5]" />,
+                        label: 'LinkedIn',
+                        href: personal.linkedin,
+                      },
+                      {
+                        letter: 'Gh',
+                        icon: <Github className="w-4 h-4 text-[#F4F4F5]" />,
+                        label: 'GitHub',
+                        href: personal.github,
+                      },
+                      {
+                        letter: 'Em',
+                        icon: <Mail className="w-4 h-4 text-[#F4F4F5]" />,
+                        label: 'Email',
+                        href: `mailto:${personal.email}`,
+                      },
+                      {
+                        letter: 'Ph',
+                        icon: <Phone className="w-4 h-4 text-[#F4F4F5]" />,
+                        label: 'Phone',
+                        href: `tel:${personal.phone}`,
+                      },
+                    ]}
+                  />
+                </div>
+              </div>
+            </SpotlightCard>
+          </div>
+        </div>
       </div>
     </section>
   );

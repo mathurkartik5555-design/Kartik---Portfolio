@@ -10,11 +10,11 @@ interface Pixel {
 }
 
 const PALETTE = [
-  "#2FE6DE", // Teal accent
-  "#65B89B", // Jade
-  "#ffffff", // Pure luminescent white
-  "#a8e6cf", // Soft mint
-  "#8fe3d9", // High-tech cyan
+  "#FFFFFF", // Pure luminescent white
+  "#E4E4E7", // Zinc 200
+  "#D4D4D8", // Zinc 300
+  "#A1A1AA", // Zinc 400
+  "#71717A", // Zinc 500
 ];
 
 const PIXEL_SIZE = 10;

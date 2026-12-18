@@ -22,7 +22,7 @@ export const TiltCard: React.FC<TiltCardProps> = ({
   'aria-label': ariaLabel,
   onKeyDown,
   maxTilt = 10,
-  glareColor = 'rgba(101, 184, 155, 0.35)',
+  glareColor = 'rgba(255, 255, 255, 0.14)',
 }) => {
   const cardRef = useRef<HTMLDivElement>(null);
   const [rotateX, setRotateX] = useState(0);

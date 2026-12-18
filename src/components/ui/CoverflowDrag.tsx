@@ -8,12 +8,9 @@ import type { MotionValue, PanInfo } from "framer-motion";
 import { ArrowUpRight, Github, ChevronLeft, ChevronRight, Cpu, TrendingUp, Newspaper, FileText } from "lucide-react";
 
 export interface CoverflowItem {
-  // Portrait / image props (Originkit compatibility)
   image?: string;
   alt?: string;
   offsetY?: number;
-
-  // AI Project / Institutional Finance customization
   id?: string;
   title?: string;
   category?: string;
@@ -65,7 +62,7 @@ const DEFAULT_SAMPLE: CoverflowItem[] = [
     tags: ["Python", "Financial NLP", "FastAPI", "React", "Render"],
     liveUrl: "https://the-concall.onrender.com/",
     githubUrl: "https://github.com/mathurkartik5555-design",
-    accentColor: "#397C78",
+    accentColor: "#E4E4E7",
     pipeline: {
       input: "Earnings Audio / Transcripts",
       output: "2-Min Capex & Guidance Brief",
@@ -83,7 +80,7 @@ const DEFAULT_SAMPLE: CoverflowItem[] = [
     tags: ["Python", "Document AI", "LangChain", "FastAPI", "React"],
     liveUrl: "https://the-concall.onrender.com/",
     githubUrl: "https://github.com/mathurkartik5555-design",
-    accentColor: "#C5A46D",
+    accentColor: "#E4E4E7",
     pipeline: {
       input: "400+ Page SEBI DRHP Filing",
       output: "Red-Flag Audit & Valuation Summary",
@@ -101,7 +98,7 @@ const DEFAULT_SAMPLE: CoverflowItem[] = [
     tags: ["Python", "Black-Scholes", "Options Greeks", "TypeScript"],
     liveUrl: "https://preview-chat-adb68929-53bb-43eb-81d5-fd15060237fa.space-z.ai/",
     githubUrl: "https://github.com/mathurkartik5555-design",
-    accentColor: "#65B89B",
+    accentColor: "#E4E4E7",
     pipeline: {
       input: "NSE F&O Option Chains",
       output: "Real-Time Greeks & Payoff Curves",
@@ -119,7 +116,7 @@ const DEFAULT_SAMPLE: CoverflowItem[] = [
     tags: ["Python", "RSS Integration", "AI Summarization", "Render"],
     liveUrl: "https://news-aggregator-kartik.onrender.com/",
     githubUrl: "https://github.com/mathurkartik5555-design",
-    accentColor: "#397C78",
+    accentColor: "#E4E4E7",
     pipeline: {
       input: "BSE, NSE, Reuters & Mint Feeds",
       output: "Sector-Clustered Pre-Market Intel",
@@ -127,12 +124,11 @@ const DEFAULT_SAMPLE: CoverflowItem[] = [
   },
 ];
 
-// Motion configuration
 const BASE_HEIGHT = 65;
-const X_STEP = 0.52; // Spacing between neighbouring cards
-const Y_STEP = 0.045; // Vertical drop per step
-const DRAG_PER_CARD = 1.45; // Pointer travel to advance one card
-const SCALE_STEP = 0.12; // Scale reduction per step away from center
+const X_STEP = 0.52;
+const Y_STEP = 0.045;
+const DRAG_PER_CARD = 1.45;
+const SCALE_STEP = 0.12;
 const SPRING = { type: "spring" as const, bounce: 0.25, duration: 0.55 };
 const FOLLOW = 0.04;
 
@@ -150,7 +146,7 @@ export function CoverflowDrag(props: CoverflowDragProps) {
     gap = 0,
     radius = 20,
     dim = 0.85,
-    ringColor = "#65B89B",
+    ringColor = "#E4E4E7",
     background = "transparent",
     scale = 100,
     sensitivity = 5.2,
@@ -165,10 +161,6 @@ export function CoverflowDrag(props: CoverflowDragProps) {
   const originalItems = items && items.length > 0 ? items : DEFAULT_SAMPLE;
   const originalCount = originalItems.length;
 
-  // Virtualize the list when item count is small (< 8).
-  // Originkit's wrap-around logic requires n >= 7 so that cards fade to opacity 0
-  // before distance wraps at n/2. When n = 4, wrapping occurs at d = 2 where opacity is 1.0,
-  // causing visible teleportation. Repeating items ensures n >= 8 with seamless loop wrapping.
   const virtualList: VirtualCardItem[] = useMemo(() => {
     const repeatCount = Math.max(1, Math.ceil(8 / Math.max(1, originalCount)));
     const list: VirtualCardItem[] = [];
@@ -203,7 +195,6 @@ export function CoverflowDrag(props: CoverflowDragProps) {
     return () => ro.disconnect();
   }, []);
 
-  // Proportional sizing
   const s = Math.max(0.1, scale / 100);
   const base = frameH * (BASE_HEIGHT / 100) * s;
   const h = Math.round(frameH * (cardHeight / 100) * s);
@@ -211,11 +202,9 @@ export function CoverflowDrag(props: CoverflowDragProps) {
   const xStep = Math.max(1, w * X_STEP * spread + gap * s);
   const yStep = base * Y_STEP;
 
-  // Sensitivity scaling
   const sens = Math.pow(2, (Math.max(0, Math.min(10, sensitivity)) - 5) / 2.5);
   const step = (xStep * DRAG_PER_CARD) / sens;
 
-  // Center motion value in card index units
   const cx = useMotionValue(0);
   const dragged = useRef(false);
   const pan = useRef({ target: 0, k: 1, raf: 0, last: 0 });
@@ -229,7 +218,6 @@ export function CoverflowDrag(props: CoverflowDragProps) {
 
   useEffect(() => stopFollow, []);
 
-  // Track active center card index without per-frame re-render thrashing
   const lastActiveRef = useRef(-1);
   useEffect(() => {
     const unsubscribe = cx.on("change", (v) => {
@@ -355,7 +343,7 @@ export function CoverflowDrag(props: CoverflowDragProps) {
       aria-roledescription="carousel"
       aria-label="Institutional AI Projects Showcase"
       onKeyDown={onKeyDown}
-      className={`relative w-full overflow-hidden select-none outline-none focus:ring-1 focus:ring-finance-jade/40 rounded-3xl ${className}`}
+      className={`relative w-full overflow-hidden select-none outline-none focus:ring-1 focus:ring-white/40 rounded-2xl ${className}`}
       style={{
         minHeight: "480px",
         height: "100%",
@@ -400,30 +388,26 @@ export function CoverflowDrag(props: CoverflowDragProps) {
       {/* Interactive Controls & Navigation */}
       {showControls && (
         <>
-          {/* Left Arrow Button */}
           <button
             type="button"
             onClick={prevCard}
             aria-label="Previous project card"
-            className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-40 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-finance-petrol/80 hover:bg-finance-teal/80 border border-finance-teal/40 text-finance-mist hover:text-white flex items-center justify-center transition-all shadow-lg active:scale-90 backdrop-blur-md"
+            className="absolute left-4 top-1/2 -translate-y-1/2 z-40 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#181B20] hover:bg-[#272A32] border border-white/15 text-[#F4F4F5] hover:text-white flex items-center justify-center transition-all active:scale-90 backdrop-blur-md"
           >
             <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
           </button>
 
-          {/* Right Arrow Button */}
           <button
             type="button"
             onClick={nextCard}
             aria-label="Next project card"
-            className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-40 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-finance-petrol/80 hover:bg-finance-teal/80 border border-finance-teal/40 text-finance-mist hover:text-white flex items-center justify-center transition-all shadow-lg active:scale-90 backdrop-blur-md"
+            className="absolute right-4 top-1/2 -translate-y-1/2 z-40 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#181B20] hover:bg-[#272A32] border border-white/15 text-[#F4F4F5] hover:text-white flex items-center justify-center transition-all active:scale-90 backdrop-blur-md"
           >
             <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
           </button>
 
-          {/* Bottom Indicators & Interaction Hint */}
-          <div className="absolute bottom-4 inset-x-0 z-40 flex flex-col items-center gap-2 pointer-events-none">
-            {/* Dots corresponding to unique projects */}
-            <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-finance-base/80 border border-finance-teal/30 backdrop-blur-md pointer-events-auto">
+          <div className="absolute bottom-4 inset-x-0 z-40 flex flex-col items-center gap-4 pointer-events-none">
+            <div className="flex items-center gap-4 px-3.5 py-1.5 rounded-full bg-[#0B0C0E]/90 border border-white/15 backdrop-blur-md pointer-events-auto">
               {originalItems.map((item, i) => (
                 <button
                   key={item.id ?? i}
@@ -432,15 +416,14 @@ export function CoverflowDrag(props: CoverflowDragProps) {
                   aria-label={`Jump to ${item.title ?? `Project ${i + 1}`}`}
                   className={`transition-all rounded-full ${
                     i === activeIndex
-                      ? "w-6 h-2 bg-finance-jade shadow-glow-jade"
-                      : "w-2 h-2 bg-finance-teal/50 hover:bg-finance-teal"
+                      ? "w-6 h-2 bg-[#E4E4E7]"
+                      : "w-2 h-2 bg-[#71717A] hover:bg-[#A1A1AA]"
                   }`}
                 />
               ))}
             </div>
 
-            {/* Hint message */}
-            <div className="text-[11px] font-mono text-finance-lavender/70 flex items-center gap-1.5">
+            <div className="type-label text-[#71717A] flex items-center gap-2">
               <span>Drag / Swipe horizontally or use arrow keys</span>
             </div>
           </div>
@@ -467,10 +450,10 @@ interface CoverflowCardProps {
 }
 
 const PROJECT_ICONS: Record<string, React.ReactNode> = {
-  "the-concall": <Cpu className="w-4 h-4 text-finance-jade" />,
-  "drhp-analyzer": <FileText className="w-4 h-4 text-finance-brass" />,
-  "optionforge": <TrendingUp className="w-4 h-4 text-finance-jade" />,
-  "news-aggregator": <Newspaper className="w-4 h-4 text-finance-teal" />,
+  "the-concall": <Cpu className="w-4 h-4 text-[#F4F4F5]" />,
+  "drhp-analyzer": <FileText className="w-4 h-4 text-[#F4F4F5]" />,
+  "optionforge": <TrendingUp className="w-4 h-4 text-[#F4F4F5]" />,
+  "news-aggregator": <Newspaper className="w-4 h-4 text-[#F4F4F5]" />,
 };
 
 function CoverflowCard({
@@ -518,15 +501,13 @@ function CoverflowCard({
         marginLeft: -w / 2,
         borderRadius: radius,
         overflow: "hidden",
-        boxShadow: "0 24px 50px -12px rgba(8, 12, 30, 0.75), 0 0 0 1px rgba(57, 124, 120, 0.25)",
+        boxShadow: "0 24px 50px -12px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.15)",
       }}
-      className="bg-gradient-to-b from-[#182C40] via-[#141C38] to-[#0E1328] border border-finance-teal/30 group flex flex-col justify-between"
+      className="bg-[#121418] border border-white/15 group flex flex-col justify-between"
     >
-      {/* RICH AI PROJECT CARD RENDERING */}
       {isRichAIProject ? (
-        <div className="flex flex-col h-full justify-between p-4 sm:p-5 text-left relative z-10 overflow-hidden">
-          {/* Top Banner / Screenshot Area */}
-          <div className="relative w-full h-[125px] sm:h-[145px] rounded-xl overflow-hidden mb-3 bg-[#0D152A] border border-finance-teal/20 shrink-0">
+        <div className="flex flex-col h-full justify-between gap-4 p-4 sm:p-5 text-left relative z-10 overflow-hidden">
+          <div className="relative w-full h-[125px] sm:h-[145px] rounded-xl overflow-hidden bg-[#0B0C0E] border border-white/15 shrink-0">
             {imgSrc ? (
               <img
                 src={imgSrc}
@@ -535,69 +516,64 @@ function CoverflowCard({
                 className="w-full h-full object-cover object-top opacity-85 group-hover:opacity-100 transition-opacity"
               />
             ) : (
-              <div className="w-full h-full flex items-center justify-center bg-finance-petrol/40">
-                {PROJECT_ICONS[item.id ?? ""] ?? <Cpu className="w-8 h-8 text-finance-teal" />}
+              <div className="w-full h-full flex items-center justify-center bg-[#181B20]">
+                {PROJECT_ICONS[item.id ?? ""] ?? <Cpu className="w-8 h-8 text-[#F4F4F5]" />}
               </div>
             )}
 
-            {/* Gradient Overlay */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#141C38] via-transparent to-black/40 pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#121418] via-transparent to-black/40 pointer-events-none" />
 
-            {/* Top Badges */}
-            <div className="absolute top-2 inset-x-2 flex items-center justify-between z-10">
-              <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-black/60 backdrop-blur-md text-finance-lavender border border-finance-teal/30 truncate max-w-[170px]">
+            <div className="absolute top-2 inset-x-2 flex items-center justify-between gap-4 z-10">
+              <span className="type-label uppercase tracking-wider px-2 py-0.5 rounded bg-black/60 backdrop-blur-md text-[#A1A1AA] border border-white/15 truncate max-w-[170px]">
                 {item.category ?? "AI Engine"}
               </span>
 
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-[9px] font-mono text-emerald-300 font-semibold backdrop-blur-md">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="type-label inline-flex items-center gap-2 px-2 py-0.5 rounded-full bg-[#181B20] border border-white/15 text-[#F4F4F5] backdrop-blur-md">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#F4F4F5] animate-pulse" />
                 <span>Live</span>
               </span>
             </div>
           </div>
 
-          {/* Project Title & Short Purpose */}
-          <div className="flex-1 flex flex-col justify-between min-h-0 mb-3">
-            <div>
-              <div className="flex items-center gap-2 mb-1.5">
-                <div className="p-1 rounded-md bg-finance-petrol/60 border border-finance-teal/30 shrink-0">
-                  {PROJECT_ICONS[item.id ?? ""] ?? <Cpu className="w-3.5 h-3.5 text-finance-jade" />}
+          <div className="flex-1 flex flex-col justify-between gap-4 min-h-0">
+            <div className="space-y-4">
+              <div className="flex items-center gap-2">
+                <div className="p-1 rounded-md bg-[#181B20] border border-white/15 shrink-0">
+                  {PROJECT_ICONS[item.id ?? ""] ?? <Cpu className="w-3.5 h-3.5 text-[#F4F4F5]" />}
                 </div>
-                <h3 className="font-display font-bold text-sm sm:text-base text-white tracking-tight leading-snug line-clamp-1">
+                <h3 className="type-title text-white line-clamp-1">
                   {item.title}
                 </h3>
               </div>
 
-              <p className="text-[11px] sm:text-xs text-finance-mist/85 line-clamp-2 leading-relaxed mb-2.5 font-sans">
+              <p className="type-body text-[#A1A1AA] line-clamp-2">
                 {item.description}
               </p>
             </div>
 
-            {/* Pipeline Pill */}
             {item.pipeline && (
-              <div className="p-2 rounded-lg bg-finance-base/80 border border-finance-teal/20 mb-2.5 space-y-1">
-                <span className="text-[9px] font-mono uppercase tracking-widest text-finance-lavender/80 block font-semibold">
+              <div className="p-2 rounded-lg bg-[#0B0C0E] border border-white/15 space-y-4">
+                <span className="type-label uppercase tracking-widest text-[#71717A] block">
                   Workflow Pipeline:
                 </span>
-                <div className="flex items-center justify-between text-[10px] font-mono text-finance-mist gap-1">
-                  <span className="truncate bg-finance-petrol/50 px-1.5 py-0.5 rounded border border-finance-teal/20 text-finance-mist">
+                <div className="flex items-center justify-between gap-4 type-label text-[#F4F4F5]">
+                  <span className="truncate bg-[#181B20] px-1.5 py-0.5 rounded border border-white/15 text-[#A1A1AA]">
                     {item.pipeline.input}
                   </span>
-                  <span className="text-finance-teal shrink-0 font-bold">→</span>
-                  <span className="truncate bg-finance-petrol/50 px-1.5 py-0.5 rounded border border-finance-teal/20 text-finance-jade font-semibold">
+                  <span className="text-[#F4F4F5] shrink-0">→</span>
+                  <span className="truncate bg-[#181B20] px-1.5 py-0.5 rounded border border-white/15 text-[#F4F4F5]">
                     {item.pipeline.output}
                   </span>
                 </div>
               </div>
             )}
 
-            {/* Tech Stack Chips */}
             {item.tags && item.tags.length > 0 && (
-              <div className="flex flex-wrap gap-1">
+              <div className="flex flex-wrap gap-4">
                 {item.tags.slice(0, 3).map((tag) => (
                   <span
                     key={tag}
-                    className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-finance-petrol/50 text-finance-lavender border border-finance-teal/20"
+                    className="type-label px-1.5 py-0.5 rounded bg-[#181B20] text-[#A1A1AA] border border-white/15"
                   >
                     {tag}
                   </span>
@@ -606,9 +582,8 @@ function CoverflowCard({
             )}
           </div>
 
-          {/* Action Links Bar - Disabled for interaction when card is not in center so tapping focuses it */}
           <div
-            className={`pt-2.5 border-t border-finance-teal/20 flex items-center justify-between gap-2 shrink-0 ${
+            className={`pt-3 border-t border-white/15 flex items-center justify-between gap-4 shrink-0 ${
               !isCenter ? "pointer-events-none opacity-80" : ""
             }`}
           >
@@ -618,7 +593,7 @@ function CoverflowCard({
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={(e) => e.stopPropagation()}
-                className="flex-1 inline-flex items-center justify-center gap-1 py-1.5 px-3 rounded-lg text-[11px] font-semibold text-finance-base bg-finance-jade hover:bg-finance-jade/90 transition-all shadow-sm active:scale-95"
+                className="type-body flex-1 inline-flex items-center justify-center gap-2 py-1.5 px-3 rounded-lg text-[#0B0C0E] bg-[#E4E4E7] hover:bg-white transition-all active:scale-95"
               >
                 <span>Launch App</span>
                 <ArrowUpRight className="w-3 h-3" />
@@ -631,7 +606,7 @@ function CoverflowCard({
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={(e) => e.stopPropagation()}
-                className="p-1.5 rounded-lg bg-finance-petrol/70 hover:bg-finance-teal/30 border border-finance-teal/30 text-finance-mist hover:text-white transition-all shrink-0 active:scale-95"
+                className="p-1.5 rounded-lg bg-[#181B20] hover:bg-[#272A32] border border-white/15 text-[#F4F4F5] hover:text-white transition-all shrink-0 active:scale-95"
                 title="Inspect Source Code on GitHub"
                 aria-label="Inspect Source Code on GitHub"
               >
@@ -641,7 +616,6 @@ function CoverflowCard({
           </div>
         </div>
       ) : (
-        /* STANDARD PORTRAIT FALLBACK (Originkit compatibility) */
         item.image && (
           <img
             src={item.image}
@@ -659,26 +633,24 @@ function CoverflowCard({
         )
       )}
 
-      {/* Dim / Shadow Overlay for Side Cards */}
       <motion.div
         style={{
           opacity: shade,
           position: "absolute",
           inset: 0,
-          background: "rgba(10, 14, 30, 0.65)",
+          background: "rgba(11, 12, 14, 0.65)",
           pointerEvents: "none",
           borderRadius: "inherit",
         }}
       />
 
-      {/* Center Card Highlight Ring */}
       <motion.div
         style={{
           opacity: ring,
           position: "absolute",
           inset: 0,
           borderRadius: "inherit",
-          boxShadow: `inset 0 0 0 2px ${ringColor}, 0 0 25px -4px ${ringColor}66`,
+          boxShadow: `inset 0 0 0 2px ${ringColor}`,
           pointerEvents: "none",
         }}
       />
@@ -686,7 +658,6 @@ function CoverflowCard({
   );
 }
 
-// Preset defaults for Framer / builder compatibility
 const __originkitPresetProps: CoverflowDragProps = {
   cardHeight: 85,
   cardWidth: 112,
@@ -694,7 +665,7 @@ const __originkitPresetProps: CoverflowDragProps = {
   gap: 0,
   radius: 20,
   dim: 0.85,
-  ringColor: "#65B89B",
+  ringColor: "#E4E4E7",
   background: "transparent",
   scale: 100,
   sensitivity: 5.2,

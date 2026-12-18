@@ -43,10 +43,10 @@ interface StickyCard002Props {
 }
 
 const PROJECT_ICONS: Record<string, React.ReactNode> = {
-  "the-concall": <Cpu className="w-4 h-4 text-finance-jade" />,
-  "drhp-analyzer": <FileText className="w-4 h-4 text-finance-brass" />,
-  optionforge: <TrendingUp className="w-4 h-4 text-finance-jade" />,
-  "news-aggregator": <Newspaper className="w-4 h-4 text-finance-teal" />,
+  "the-concall": <Cpu className="w-4 h-4 text-[#F4F4F5]" />,
+  "drhp-analyzer": <FileText className="w-4 h-4 text-[#F4F4F5]" />,
+  optionforge: <TrendingUp className="w-4 h-4 text-[#F4F4F5]" />,
+  "news-aggregator": <Newspaper className="w-4 h-4 text-[#F4F4F5]" />,
 };
 
 const SHORT_LABELS: Record<string, string> = {
@@ -112,97 +112,108 @@ const StickyCard002: React.FC<StickyCard002Props> = ({
 
       gsap.registerPlugin(ScrollTrigger);
 
-      const cardElements = cardRefs.current.slice(0, cards.length);
-      const totalCards = cardElements.length;
+      const mm = gsap.matchMedia();
 
-      if (!cardElements[0]) return;
+      mm.add("(min-width: 1024px)", () => {
+        if (!stageRef.current) return;
 
-      gsap.set(cardElements[0], {
-        y: "0%",
-        scale: 1,
-        rotation: 0,
-        opacity: 1,
-        zIndex: 1,
-      });
+        const cardElements = cardRefs.current.slice(0, cards.length);
+        const totalCards = cardElements.length;
 
-      for (let i = 1; i < totalCards; i++) {
-        const el = cardElements[i];
-        if (!el) continue;
-        gsap.set(el, {
-          y: "100%",
+        if (!cardElements[0]) return;
+
+        gsap.set(cardElements[0], {
+          y: "0%",
           scale: 1,
           rotation: 0,
           opacity: 1,
-          zIndex: i + 1,
+          zIndex: 1,
         });
-      }
 
-      const scrollTimeline = gsap.timeline({
-        scrollTrigger: {
-          trigger: stageRef.current,
-          start: "top top",
-          end: () => `+=${window.innerHeight * (totalCards - 1)}`,
-          pin: true,
-          scrub: 0.5,
-          pinSpacing: true,
-          invalidateOnRefresh: true,
-          onUpdate: (self) => {
-            const idx = Math.min(
-              totalCards - 1,
-              Math.max(0, Math.round(self.progress * (totalCards - 1))),
-            );
-            setActiveIndex(idx);
+        for (let i = 1; i < totalCards; i++) {
+          const el = cardElements[i];
+          if (!el) continue;
+          gsap.set(el, {
+            y: "100%",
+            scale: 1,
+            rotation: 0,
+            opacity: 1,
+            zIndex: i + 1,
+          });
+        }
+
+        const scrollTimeline = gsap.timeline({
+          scrollTrigger: {
+            trigger: stageRef.current,
+            start: "top top",
+            end: () => `+=${window.innerHeight * (totalCards - 1)}`,
+            pin: true,
+            scrub: 0.5,
+            pinSpacing: true,
+            invalidateOnRefresh: true,
+            onUpdate: (self) => {
+              const idx = Math.min(
+                totalCards - 1,
+                Math.max(0, Math.round(self.progress * (totalCards - 1))),
+              );
+              setActiveIndex(idx);
+            },
           },
-        },
+        });
+
+        scrollTriggerRef.current = scrollTimeline.scrollTrigger ?? null;
+
+        for (let i = 0; i < totalCards - 1; i++) {
+          const currentCard = cardElements[i];
+          const nextCard = cardElements[i + 1];
+          if (!currentCard || !nextCard) continue;
+
+          scrollTimeline.to(
+            currentCard,
+            {
+              scale: 0.92,
+              rotation: i % 2 === 0 ? -1.5 : 1.5,
+              opacity: 0.45,
+              duration: 1,
+              ease: "none",
+            },
+            i,
+          );
+
+          scrollTimeline.to(
+            nextCard,
+            {
+              y: "0%",
+              duration: 1,
+              ease: "none",
+            },
+            i,
+          );
+        }
+
+        let refreshTimer: number | undefined;
+        const resizeObserver = new ResizeObserver(() => {
+          window.clearTimeout(refreshTimer);
+          refreshTimer = window.setTimeout(() => {
+            ScrollTrigger.refresh();
+          }, 120);
+        });
+
+        if (container.current) {
+          resizeObserver.observe(container.current);
+        }
+
+        return () => {
+          window.clearTimeout(refreshTimer);
+          resizeObserver.disconnect();
+          scrollTimeline.scrollTrigger?.kill();
+          scrollTimeline.kill();
+          scrollTriggerRef.current = null;
+        };
       });
-
-      scrollTriggerRef.current = scrollTimeline.scrollTrigger ?? null;
-
-      for (let i = 0; i < totalCards - 1; i++) {
-        const currentCard = cardElements[i];
-        const nextCard = cardElements[i + 1];
-        if (!currentCard || !nextCard) continue;
-
-        scrollTimeline.to(
-          currentCard,
-          {
-            scale: 0.92,
-            rotation: i % 2 === 0 ? -1.5 : 1.5,
-            opacity: 0.45,
-            duration: 1,
-            ease: "none",
-          },
-          i,
-        );
-
-        scrollTimeline.to(
-          nextCard,
-          {
-            y: "0%",
-            duration: 1,
-            ease: "none",
-          },
-          i,
-        );
-      }
-
-      let refreshTimer: number | undefined;
-      const resizeObserver = new ResizeObserver(() => {
-        window.clearTimeout(refreshTimer);
-        refreshTimer = window.setTimeout(() => {
-          ScrollTrigger.refresh();
-        }, 120);
-      });
-
-      if (container.current) {
-        resizeObserver.observe(container.current);
-      }
 
       return () => {
-        window.clearTimeout(refreshTimer);
-        resizeObserver.disconnect();
-        scrollTimeline.scrollTrigger?.kill();
-        scrollTimeline.kill();
+        mm.revert();
         scrollTriggerRef.current = null;
       };
     },
@@ -229,25 +240,24 @@ const StickyCard002: React.FC<StickyCard002Props> = ({
     const idStr = String(card.id);
     const totalStr = String(cards.length).padStart(2, "0");
     const indexStr = String(idx + 1).padStart(2, "0");
-    const isPipelineOnly = !card.liveUrl;
 
     return (
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-1.5 sm:gap-3 lg:gap-6 h-full min-h-0">
+      <div className="grid-12 items-start lg:h-full lg:min-h-0">
         {/* Left Column: Complete Project Intelligence */}
-        <div className="lg:col-span-7 flex flex-col justify-between min-h-0 gap-1.5 sm:gap-2.5">
+        <div className="col-span-12 lg:col-span-7 flex flex-col justify-between gap-4 lg:min-h-0 lg:h-full">
           {/* Top Metadata Row */}
-          <div className="flex flex-wrap items-center justify-between gap-1.5 pb-1.5 sm:pb-2 border-b border-finance-teal/20 shrink-0">
+          <div className="flex flex-wrap items-center justify-between gap-4 pb-3 border-b border-white/15 shrink-0">
             <div className="flex items-center gap-2 min-w-0">
-              <div className="w-6 h-6 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-finance-petrol/85 border border-finance-teal/40 flex items-center justify-center shrink-0">
-                {PROJECT_ICONS[idStr] ?? <Cpu className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-finance-jade" />}
+              <div className="w-8 h-8 rounded-xl bg-[#181B20] border border-white/15 flex items-center justify-center shrink-0">
+                {PROJECT_ICONS[idStr] ?? <Cpu className="w-4 h-4 text-[#F4F4F5]" />}
               </div>
               <div className="min-w-0">
-                <div className="flex items-center gap-1.5 sm:gap-2">
-                  <span className="text-[10px] sm:text-[11px] font-mono font-bold text-finance-jade tabular-nums tracking-wider shrink-0">
+                <div className="type-label flex items-center gap-2">
+                  <span className="text-[#F4F4F5] tabular-nums tracking-wider shrink-0">
                     {indexStr} / {totalStr}
                   </span>
                   {card.category && (
-                    <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-finance-lavender truncate">
+                    <span className="uppercase tracking-wider text-[#A1A1AA] truncate">
                       · {card.category}
                     </span>
                   )}
@@ -256,85 +266,73 @@ const StickyCard002: React.FC<StickyCard002Props> = ({
             </div>
 
             {card.statusBadge && (
-              <span
-                className={cn(
-                  "inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-0.5 rounded-full text-[9.5px] sm:text-[10px] font-mono font-semibold shrink-0 border",
-                  isPipelineOnly
-                    ? "bg-finance-brass/10 border-finance-brass/35 text-finance-brass"
-                    : "bg-emerald-500/10 border-emerald-500/30 text-emerald-400",
-                )}
-              >
-                <span
-                  className={cn(
-                    "w-1.5 h-1.5 rounded-full",
-                    isPipelineOnly ? "bg-finance-brass" : "bg-emerald-400 animate-pulse",
-                  )}
-                />
+              <span className="type-label inline-flex items-center gap-2 px-3 py-1 rounded-full shrink-0 bg-[#181B20] border border-white/15 text-[#F4F4F5]">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#F4F4F5]" />
                 <span>{card.statusBadge}</span>
               </span>
             )}
           </div>
 
           {/* Title & Headline */}
-          <div className="shrink-0">
-            <h3 className="font-display font-bold text-[15px] sm:text-xl lg:text-2xl text-white leading-tight tracking-tight">
+          <div className="space-y-4 shrink-0">
+            <h3 className="type-title text-white">
               {card.title}
             </h3>
             {card.headline && (
-              <p className="text-[10.5px] sm:text-xs font-mono text-finance-jade/95 mt-0.5 leading-snug">
+              <p className="type-label text-[#A1A1AA]">
                 {card.headline}
               </p>
             )}
           </div>
 
           {/* Mobile Inline Preview (< lg) */}
-          <div className="lg:hidden relative h-20 sm:h-36 w-full rounded-xl overflow-hidden border border-finance-teal/30 bg-finance-base shrink-0">
+          <div className="lg:hidden relative h-44 w-full rounded-xl overflow-hidden border border-white/15 bg-[#0B0C0E] shrink-0">
             <img
               src={card.image}
               alt={card.alt || card.title}
-              className="w-full h-full object-contain object-center bg-finance-base"
+              className="w-full h-full object-contain object-center bg-[#0B0C0E]"
               loading="eager"
             />
           </div>
 
           {/* Description */}
           {card.description && (
-            <p className="text-[10.5px] sm:text-xs lg:text-[13px] text-finance-mist/90 leading-[1.32] sm:leading-relaxed font-sans shrink-0">
+            <p className="type-body text-[#A1A1AA] shrink-0">
               {card.description}
             </p>
           )}
 
           {/* Workflow Pipeline */}
           {card.pipeline && (
-            <div className="px-2 py-1 sm:px-3 sm:py-2 rounded-xl bg-finance-base/80 border border-finance-teal/25 flex items-center justify-between gap-1.5 text-[9.5px] sm:text-[11px] font-mono shrink-0">
-              <span className="hidden sm:inline uppercase tracking-widest text-finance-lavender/80 font-semibold shrink-0">
+            <div className="p-3 rounded-xl bg-[#0B0C0E] border border-white/15 flex flex-wrap items-center justify-between gap-4 shrink-0">
+              <span className="type-label uppercase tracking-widest text-[#71717A] shrink-0">
                 Pipeline:
               </span>
-              <div className="flex items-center gap-1 sm:gap-1.5 min-w-0 flex-1 sm:justify-end">
-                <span className="truncate bg-finance-petrol/70 px-1.5 sm:px-2 py-0.5 rounded border border-finance-teal/25 text-finance-mist">
+              <div className="flex flex-wrap items-center gap-4 min-w-0 flex-1 sm:justify-end">
+                <span className="type-label truncate bg-[#181B20] px-2.5 py-1 rounded border border-white/15 text-[#A1A1AA]">
                   {card.pipeline.input}
                 </span>
-                <span className="text-finance-jade font-bold shrink-0">→</span>
-                <span className="truncate bg-finance-petrol/70 px-1.5 sm:px-2 py-0.5 rounded border border-finance-jade/30 text-finance-jade font-semibold">
+                <span className="type-label text-[#F4F4F5] shrink-0">→</span>
+                <span className="type-label truncate bg-[#181B20] px-2.5 py-1 rounded border border-white/25 text-[#F4F4F5]">
                   {card.pipeline.output}
                 </span>
               </div>
             </div>
           )}
 
-          {/* All 4 Core Capabilities */}
+          {/* Core Capabilities */}
           {card.features && card.features.length > 0 && (
-            <div className="shrink-0">
-              <div className="text-[9px] sm:text-[10px] font-mono uppercase tracking-widest text-finance-lavender/80 font-semibold mb-1 sm:mb-1.5">
+            <div className="space-y-4 shrink-0">
+              <div className="type-label uppercase tracking-widest text-[#71717A]">
                 Core Capabilities
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1 sm:gap-1.5 lg:gap-2">
+              <div className="grid-12">
                 {card.features.map((feat, fIdx) => (
                   <div
                     key={fIdx}
-                    className="px-2 py-1 sm:p-2 rounded-lg sm:rounded-xl bg-finance-petrol/45 border border-finance-teal/20 flex items-start gap-1.5 text-[10px] sm:text-[11px] lg:text-[11.5px] text-finance-mist/90 leading-[1.25] sm:leading-snug"
+                    className="col-span-12 sm:col-span-6 p-3 rounded-xl bg-[#181B20] border border-white/15 flex items-start gap-2 type-label text-[#F4F4F5]"
                   >
-                    <CheckCircle2 className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-finance-jade shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#F4F4F5] shrink-0 mt-0.5" />
                     <span>{feat}</span>
                   </div>
                 ))}
@@ -343,13 +341,13 @@ const StickyCard002: React.FC<StickyCard002Props> = ({
           )}
 
           {/* Tech Stack + Disclaimer + CTAs */}
-          <div className="space-y-1 sm:space-y-2 pt-1.5 border-t border-finance-teal/20 shrink-0">
+          <div className="space-y-4 pt-3 border-t border-white/15 shrink-0">
             {card.tags && card.tags.length > 0 && (
-              <div className="flex flex-wrap gap-1">
+              <div className="flex flex-wrap gap-4">
                 {card.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="text-[9px] sm:text-[10px] font-mono px-1.5 sm:px-2 py-0.5 rounded-md bg-finance-petrol/65 text-finance-lavender border border-finance-teal/25"
+                    className="type-label px-2.5 py-1 rounded-md bg-[#181B20] text-[#A1A1AA] border border-white/15"
                   >
                     {tag}
                   </span>
@@ -358,21 +356,21 @@ const StickyCard002: React.FC<StickyCard002Props> = ({
             )}
 
             {card.disclaimer && (
-              <p className="text-[9px] sm:text-[10px] font-mono text-finance-lavender/75 leading-tight">
+              <p className="type-label text-[#71717A]">
                 * {card.disclaimer}
               </p>
             )}
 
-            <div className="flex items-center gap-2 pt-0.5">
+            <div className="flex flex-wrap items-center gap-4">
               {card.liveUrl ? (
                 <a
                   href={card.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 py-1.5 sm:py-2 px-3.5 sm:px-4 rounded-xl text-[11px] sm:text-xs font-semibold text-finance-base bg-finance-jade hover:bg-finance-jade/90 transition-all shadow-md active:scale-95"
+                  className="type-body inline-flex items-center justify-center gap-2 py-2.5 px-5 rounded-xl text-[#0B0C0E] bg-[#E4E4E7] hover:bg-white transition-all active:scale-95"
                 >
                   <span>Launch Platform</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
+                  <ArrowUpRight className="w-4 h-4" />
                 </a>
               ) : (
                 card.githubUrl && (
@@ -380,10 +378,10 @@ const StickyCard002: React.FC<StickyCard002Props> = ({
                     href={card.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-1.5 py-1.5 sm:py-2 px-3.5 sm:px-4 rounded-xl text-[11px] sm:text-xs font-semibold text-finance-base bg-finance-brass hover:bg-finance-brass/90 transition-all shadow-md active:scale-95"
+                    className="type-body inline-flex items-center justify-center gap-2 py-2.5 px-5 rounded-xl text-[#0B0C0E] bg-[#E4E4E7] hover:bg-white transition-all active:scale-95"
                   >
                     <span>Explore Pipeline Repo</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
+                    <ArrowUpRight className="w-4 h-4" />
                   </a>
                 )
               )}
@@ -393,11 +391,11 @@ const StickyCard002: React.FC<StickyCard002Props> = ({
                   href={card.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 py-1.5 sm:py-2 px-3 rounded-xl bg-finance-petrol/75 hover:bg-finance-teal/35 border border-finance-teal/35 text-[11px] sm:text-xs font-mono text-finance-mist hover:text-white transition-all shrink-0 active:scale-95"
+                  className="type-body inline-flex items-center gap-2 py-2.5 px-4 rounded-xl bg-[#181B20] hover:bg-[#272A32] border border-white/15 text-[#F4F4F5] hover:text-white transition-all shrink-0 active:scale-95"
                   title="Inspect Source Code on GitHub"
                   aria-label={`Inspect ${card.title} on GitHub`}
                 >
-                  <Github className="w-3.5 h-3.5" />
+                  <Github className="w-4 h-4" />
                   <span>GitHub</span>
                 </a>
               )}
@@ -405,21 +403,21 @@ const StickyCard002: React.FC<StickyCard002Props> = ({
           </div>
         </div>
 
-        {/* Right Column: Desktop Framed Screenshot (zero horizontal edge cropping) */}
-        <div className="hidden lg:flex lg:col-span-5 flex-col justify-between min-h-0 h-full gap-3">
-          <div className="rounded-2xl overflow-hidden border border-finance-teal/35 bg-finance-base flex flex-col shadow-inner">
-            <div className="px-3 py-2 bg-finance-petrol/65 border-b border-finance-teal/25 flex items-center justify-between shrink-0">
-              <div className="flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-finance-copper/80" />
-                <span className="w-2 h-2 rounded-full bg-finance-brass/80" />
-                <span className="w-2 h-2 rounded-full bg-finance-jade/80" />
+        {/* Right Column: Desktop Framed Screenshot */}
+        <div className="hidden lg:flex lg:col-span-5 flex-col justify-between min-h-0 h-full gap-4">
+          <div className="rounded-2xl overflow-hidden border border-white/15 bg-[#0B0C0E] flex flex-col">
+            <div className="px-3 py-2 bg-[#181B20] border-b border-white/15 flex items-center justify-between gap-4 shrink-0">
+              <div className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-[#71717A]" />
+                <span className="w-2 h-2 rounded-full bg-[#A1A1AA]" />
+                <span className="w-2 h-2 rounded-full bg-[#E4E4E7]" />
               </div>
-              <span className="text-[10px] font-mono text-finance-lavender/85 uppercase tracking-wider truncate max-w-[200px]">
+              <span className="type-label text-[#A1A1AA] uppercase tracking-wider truncate">
                 {card.statusBadge ?? "Platform Preview"}
               </span>
             </div>
 
-            <div className="relative aspect-[16/10] w-full bg-finance-base flex items-center justify-center p-1.5">
+            <div className="relative aspect-[16/10] w-full bg-[#0B0C0E] flex items-center justify-center p-2">
               <img
                 src={card.image}
                 alt={card.alt || card.title}
@@ -430,32 +428,32 @@ const StickyCard002: React.FC<StickyCard002Props> = ({
           </div>
 
           {/* Institutional Telemetry Summary Card below preview */}
-          <div className="flex-1 min-h-0 rounded-2xl bg-finance-petrol/35 border border-finance-teal/25 p-3.5 flex flex-col justify-between gap-2">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-[10px] font-mono uppercase tracking-[0.16em] text-finance-lavender/80">
+          <div className="flex-1 min-h-0 rounded-2xl bg-[#181B20] border border-white/15 p-4 flex flex-col justify-between gap-4">
+            <div className="flex items-center justify-between gap-4">
+              <span className="type-label uppercase tracking-[0.16em] text-[#71717A]">
                 Research Architecture
               </span>
-              <span className="text-[10px] font-mono font-bold text-finance-jade tabular-nums">
+              <span className="type-label text-[#F4F4F5] tabular-nums">
                 Module {indexStr} / {totalStr}
               </span>
             </div>
 
-            <div className="space-y-1">
-              <div className="text-[11px] font-mono text-finance-mist/90 leading-snug">
-                <span className="text-finance-lavender/70">Output: </span>
-                <span className="text-finance-jade font-semibold">
+            <div className="space-y-4">
+              <div className="type-label text-[#F4F4F5]">
+                <span className="text-[#71717A]">Output: </span>
+                <span className="text-white">
                   {card.pipeline?.output ?? card.headline ?? card.title}
                 </span>
               </div>
               {card.pipeline?.input && (
-                <div className="text-[10.5px] font-mono text-finance-lavender/80 leading-snug">
-                  <span>Source: </span>
-                  <span className="text-finance-mist/90">{card.pipeline.input}</span>
+                <div className="type-label text-[#A1A1AA]">
+                  <span className="text-[#71717A]">Source: </span>
+                  <span>{card.pipeline.input}</span>
                 </div>
               )}
             </div>
 
-            <div className="text-[10px] font-mono text-finance-brass/90 uppercase tracking-wider pt-1.5 border-t border-finance-teal/20">
+            <div className="type-label text-[#A1A1AA] uppercase tracking-wider pt-3 border-t border-white/15">
               {card.category ?? "Quantitative Research Tooling"}
             </div>
           </div>
@@ -464,15 +462,15 @@ const StickyCard002: React.FC<StickyCard002Props> = ({
     );
   };
 
-  // Reduced-motion static fit-to-screen fallback
+  // Reduced-motion static fallback
   if (prefersReducedMotion) {
     return (
       <div
         key="skiper17-reduced"
-        className={cn("relative w-full py-6 px-3 sm:px-6 lg:px-8", className)}
+        className={cn("relative w-full py-6", className)}
         ref={container}
       >
-        <div className="max-w-6xl mx-auto space-y-6">
+        <div className="portfolio-container space-y-4">
           {cards.map((card, i) => (
             <div
               key={card.id}
@@ -481,7 +479,7 @@ const StickyCard002: React.FC<StickyCard002Props> = ({
                 cardRefs.current[i] = el;
               }}
               className={cn(
-                "rounded-3xl border border-finance-teal/35 bg-gradient-to-br from-finance-surface/95 via-finance-base/98 to-finance-petrol/75 shadow-institutional p-4 sm:p-5 lg:p-6",
+                "rounded-2xl border border-white/15 bg-[#121418] p-5 sm:p-6 h-auto overflow-visible",
                 cardClassName,
               )}
             >
@@ -497,16 +495,16 @@ const StickyCard002: React.FC<StickyCard002Props> = ({
     <div key="skiper17-animated" className={cn("relative w-full", className)} ref={container}>
       <div
         ref={stageRef}
-        className="sticky-cards relative flex h-screen w-full flex-col justify-between overflow-hidden pt-[64px] sm:pt-[78px] pb-2 sm:pb-4 px-2.5 sm:px-6 lg:px-8 bg-finance-base"
+        className="sticky-cards relative w-full h-auto overflow-visible py-4 lg:h-screen lg:flex lg:flex-col lg:justify-between lg:overflow-hidden lg:pt-[78px] lg:pb-4 bg-[#0B0C0E]"
       >
-        {/* Pinned Fit-to-Screen Card Stack Stage (overflow-hidden clips offscreen incoming cards cleanly) */}
+        {/* Pinned Fit-to-Screen Card Stack Stage on Desktop, Stacked Flow on < lg */}
         <div
           className={cn(
-            "relative flex-1 min-h-0 w-full max-w-6xl mx-auto my-1 sm:my-2 flex items-center justify-center",
+            "portfolio-container relative lg:flex-1 lg:min-h-0 flex items-center justify-center",
             containerClassName,
           )}
         >
-          <div className="relative w-full h-full max-h-[680px] overflow-hidden rounded-3xl">
+          <div className="relative w-full h-auto overflow-visible space-y-4 lg:space-y-0 lg:h-[calc(100vh-128px)] lg:max-h-[780px] lg:overflow-hidden rounded-2xl">
             {cards.map((card, i) => (
               <div
                 key={card.id}
@@ -515,7 +513,7 @@ const StickyCard002: React.FC<StickyCard002Props> = ({
                   cardRefs.current[i] = el;
                 }}
                 className={cn(
-                  "absolute inset-0 rounded-3xl border border-finance-teal/35 bg-gradient-to-br from-finance-surface/95 via-finance-base/98 to-finance-petrol/80 shadow-institutional backdrop-blur-xl overflow-hidden p-3 sm:p-5 lg:p-6 will-change-transform",
+                  "relative h-auto overflow-visible lg:absolute lg:inset-0 lg:h-full lg:overflow-y-auto rounded-2xl border border-white/15 bg-[#121418] p-5 sm:p-6 will-change-transform",
                   cardClassName,
                 )}
               >
@@ -525,9 +523,9 @@ const StickyCard002: React.FC<StickyCard002Props> = ({
           </div>
         </div>
 
-        {/* Bottom Step / Project Indicators & Scroll-to-Advance Bar */}
-        <div className="relative z-20 w-full max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 pt-1 sm:pt-1.5 shrink-0">
-          <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+        {/* Bottom Step / Project Indicators & Scroll-to-Advance Bar (Desktop lg+) */}
+        <div className="hidden lg:flex portfolio-container relative z-20 flex-wrap items-center justify-between gap-4 pt-2 shrink-0">
+          <div className="flex items-center gap-4 flex-wrap">
             {cards.map((card, i) => {
               const isActive = activeIndex === i;
               const label = SHORT_LABELS[String(card.id)] ?? card.title;
@@ -539,26 +537,26 @@ const StickyCard002: React.FC<StickyCard002Props> = ({
                   aria-label={`Jump to project ${i + 1}: ${card.title}`}
                   aria-current={isActive ? "step" : undefined}
                   className={cn(
-                    "inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl text-[11px] font-mono transition-all border",
+                    "type-label inline-flex items-center gap-2 px-3 py-1.5 rounded-xl transition-all border",
                     isActive
-                      ? "bg-finance-jade text-finance-base font-bold border-finance-jade shadow-glow-jade"
-                      : "bg-finance-petrol/60 text-finance-mist/80 border-finance-teal/30 hover:text-white hover:border-finance-jade/50",
+                      ? "bg-[#E4E4E7] text-[#0B0C0E] border-[#E4E4E7]"
+                      : "bg-[#181B20] text-[#A1A1AA] border-white/15 hover:text-white hover:border-white/30",
                   )}
                 >
                   <span className="tabular-nums">0{i + 1}</span>
-                  <span className="hidden sm:inline truncate max-w-[130px]">{label}</span>
+                  <span className="truncate max-w-[130px]">{label}</span>
                 </button>
               );
             })}
           </div>
 
-          <div className="hidden md:flex items-center gap-2 text-[11px] font-mono text-finance-lavender/80">
-            <span className="tabular-nums text-finance-jade font-semibold">
+          <div className="flex items-center gap-4">
+            <span className="type-label tabular-nums text-[#F4F4F5]">
               0{activeIndex + 1} / 0{cards.length}
             </span>
-            <span>·</span>
-            <span>Scroll to advance</span>
-            <ChevronDown className="w-3.5 h-3.5 text-finance-jade animate-bounce" />
+            <span className="type-label text-[#71717A]">·</span>
+            <span className="type-label text-[#A1A1AA]">Scroll to advance</span>
+            <ChevronDown className="w-3.5 h-3.5 text-[#F4F4F5] animate-bounce" />
           </div>
         </div>
       </div>

@@ -1,4 +1,4 @@
-export interface ResearchPillar {
+﻿export interface ResearchPillar {
   id: string;
   title: string;
   subtitle: string;
@@ -105,7 +105,7 @@ export const PORTFOLIO_DATA = {
   personal: {
     name: "Kartik Mathur",
     heroTitle: "Equity Research Analyst",
-    heroSupportingKeywords: "Fundamental Research · Valuation · Financial Modelling · Industry Analysis",
+    heroSupportingKeywords: "Fundamental Research Â· Valuation Â· Financial Modelling Â· Industry Analysis",
     location: "Delhi, India",
     email: "mathurkartik5555@gmail.com",
     phone: "+91 9953728525",
@@ -114,7 +114,7 @@ export const PORTFOLIO_DATA = {
     github: "https://github.com/mathurkartik5555-design",
     existingSite: "https://kartik-mathur-portfolio.netlify.app/",
     avatarUrl: "/assets/images/kartik_mathur_portrait.png",
-    statusBadge: "Investment Research Intern · 7even Ventures LLP",
+    statusBadge: "Investment Research Intern Â· 7even Ventures LLP",
     heroSupporting: "",
     heroSecondary: "Research-led. Valuation-focused. Curious about how businesses compound.",
     heroBody: "Exploring businesses, markets, financial models, and the reasoning behind investment decisions.",
@@ -190,7 +190,7 @@ export const PORTFOLIO_DATA = {
       step: "03",
       title: "Financial Statement Forensics",
       headline: "Accounting Scrutiny & Cash Conversion",
-      description: "Audit balance sheets, income statements, and cash flows over 5–10 years using DuPont ROE decomposition and working capital analysis.",
+      description: "Audit balance sheets, income statements, and cash flows over 5â€“10 years using DuPont ROE decomposition and working capital analysis.",
       deliverables: ["Historical 5-10Y Audit", "DuPont Decomposition", "Free Cash Flow Conversion"],
       iconName: "FileSpreadsheet"
     },
@@ -217,10 +217,10 @@ export const PORTFOLIO_DATA = {
     title: "VRL Logistics Ltd.",
     badgeTitle: "Initiating Coverage",
     subtitle: "The Play of Operating Leverage in Indian Road Logistics",
-    cohortBadge: "Equity Research Cohort · The Valuation School",
+    cohortBadge: "Equity Research Cohort Â· The Valuation School",
     mentor: "Parth Verma",
     reportPages: 34,
-    date: "Dec 2025 – Jul 2026",
+    date: "Dec 2025 â€“ Jul 2026",
     pdfUrl: "/assets/docs/VRL_Logistics_Initiating_Coverage_Report.pdf",
     excelUrl: "/assets/docs/VRL_Logistics_Financial_Model_Kartik_Mathur.xlsx",
     coverImage: "/assets/images/vrl_report_cover.png",
@@ -228,10 +228,10 @@ export const PORTFOLIO_DATA = {
     disclaimer: "This project is an academic and portfolio research exercise conducted during the Equity Research Cohort at The Valuation School. It does not constitute investment advice, a target price, or a recommendation to buy, sell, or hold any security.",
     keyMetrics: [
       { label: "Report Length", value: "34 Pages", detail: "Comprehensive initiation study" },
-      { label: "FY26 Net Revenue", value: "₹3,221 Cr", detail: "Tracked top-line execution" },
+      { label: "FY26 Net Revenue", value: "â‚¹3,221 Cr", detail: "Tracked top-line execution" },
       { label: "EBITDA Margin", value: "20.8%", detail: "Operating margin expansion" },
       { label: "Return on Equity (ROE)", value: "21.0%", detail: "Benchmarked via DuPont analysis" },
-      { label: "Indian Logistics TAM", value: "$178B → $429B", detail: "FY20 to FY35F projection" },
+      { label: "Indian Logistics TAM", value: "$178B â†’ $429B", detail: "FY20 to FY35F projection" },
       { label: "Debt-Free Fleet", value: "77%", detail: "Fully depreciated asset-heavy fleet" },
     ],
     businessEngine: [
@@ -249,7 +249,7 @@ export const PORTFOLIO_DATA = {
         title: "Asset-Heavy Competitive Moat",
         subtitle: "77% Debt-Free Fleet & In-House Workshops",
         summary: "VRL's dedicated fleet of ~5,900 commercial vehicles with in-house maintenance creates structural cost advantage.",
-        detail: "Unlike asset-light aggregators dependent on volatile spot rates, VRL owns 77% of its fleet debt-free. In-house body-building and tyre retreading facilities lower operating cost per km by 12–15% versus unorganized peers.",
+        detail: "Unlike asset-light aggregators dependent on volatile spot rates, VRL owns 77% of its fleet debt-free. In-house body-building and tyre retreading facilities lower operating cost per km by 12â€“15% versus unorganized peers.",
         metric: "77% Debt-Free"
       },
       {
@@ -324,7 +324,7 @@ export const PORTFOLIO_DATA = {
   projects: [
     {
       id: "the-concall",
-      title: "The Concall — AI Earnings Call Analyzer",
+      title: "The Concall - AI Earnings Call Analyzer",
       category: "AI Financial Research Platform",
       headline: "Executive Commentary & Transcript Insights Platform",
       description: "An AI-powered platform that processes quarterly earnings call transcripts to extract management commentary, financial highlights, guidance shifts, and Q&A tone analysis for rapid fundamental research.",
@@ -338,7 +338,7 @@ export const PORTFOLIO_DATA = {
       liveUrl: "https://the-concall.onrender.com/",
       githubUrl: "https://github.com/mathurkartik5555-design",
       statusBadge: "Live Suite",
-      accentColor: "#397C78",
+      accentColor: "#F4F4F5",
       screenshotUrl: "/assets/images/projects/the-concall.png",
       imagePreview: "/assets/images/projects/the-concall.png",
       pipeline: {
@@ -348,7 +348,7 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: "drhp-analyzer",
-      title: "DRHP Analyzer — AI Public Filing Engine",
+      title: "DRHP Analyzer - AI Public Filing Engine",
       category: "Capital Markets & IPO Due Diligence",
       headline: "Automated Draft Red Herring Prospectus Intelligence Engine",
       description: "An AI-powered regulatory document intelligence engine that parses 400+ page SEBI DRHP filings, extracting promoter background, related-party transactions, litigation risks, and proceeds deployment for rapid IPO evaluation.",
@@ -362,7 +362,7 @@ export const PORTFOLIO_DATA = {
       githubUrl: "https://github.com/mathurkartik5555-design",
       statusBadge: "Pipeline Engine",
       disclaimer: "Developed for rapid capital-markets due diligence and institutional research workflows.",
-      accentColor: "#C5A46D",
+      accentColor: "#E4E4E7",
       screenshotUrl: "/assets/images/projects/drhp-analyzer.png",
       imagePreview: "/assets/images/projects/drhp-analyzer.png",
       pipeline: {
@@ -372,7 +372,7 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: "optionforge",
-      title: "OptionForge — AI-Powered F&O Strategy Builder",
+      title: "OptionForge - AI-Powered F&O Strategy Builder",
       category: "Derivatives Analytics & Strategy Engine",
       headline: "Options Risk Analytics & Payoff Modeling Engine",
       description: "An AI-powered derivatives strategy and risk-analysis platform featuring real-time Options Greeks calculations (Delta, Gamma, Theta, Vega), multi-leg strategy payoff modeling, and probability-of-profit calculations.",
@@ -387,7 +387,7 @@ export const PORTFOLIO_DATA = {
       githubUrl: "https://github.com/mathurkartik5555-design",
       statusBadge: "Live Suite",
       disclaimer: "Presented for research and educational evaluation; not financial advice.",
-      accentColor: "#65B89B",
+      accentColor: "#A1A1AA",
       screenshotUrl: "/assets/images/projects/optionforge.png",
       imagePreview: "/assets/images/projects/optionforge.png",
       pipeline: {
@@ -411,7 +411,7 @@ export const PORTFOLIO_DATA = {
       liveUrl: "https://news-aggregator-kartik.onrender.com/",
       githubUrl: "https://github.com/mathurkartik5555-design",
       statusBadge: "Live Suite",
-      accentColor: "#397C78",
+      accentColor: "#F4F4F5",
       screenshotUrl: "/assets/images/projects/news-aggregator.png",
       imagePreview: "/assets/images/projects/news-aggregator.png",
       pipeline: {
@@ -434,7 +434,7 @@ export const PORTFOLIO_DATA = {
     outcome: "Better Research Workflow",
     beyondTheTerminal: {
       title: "Beyond the Terminal",
-      subtitle: "Finance → Technology → Experimentation",
+      subtitle: "Finance â†’ Technology â†’ Experimentation",
       statement: "A focused experimentation space building custom software tools that accelerate financial analysis without replacing fundamental discipline.",
       experiments: [
         {
@@ -443,7 +443,7 @@ export const PORTFOLIO_DATA = {
           category: "Earnings Call Intelligence",
           description: "AI-driven transcript parsing distilling 60-minute earnings calls into 2-minute actionable briefs with sentiment index and guidance tracking.",
           liveUrl: "https://the-concall.onrender.com/",
-          accent: "#397C78"
+          accent: "#F4F4F5"
         },
         {
           id: "drhp-analyzer",
@@ -451,7 +451,7 @@ export const PORTFOLIO_DATA = {
           category: "IPO Filing Due Diligence",
           description: "Document intelligence engine extracting promoter background, litigation risks, and IPO proceeds allocation from 400+ page SEBI filings.",
           liveUrl: "https://github.com/mathurkartik5555-design",
-          accent: "#C5A46D"
+          accent: "#E4E4E7"
         },
         {
           id: "optionforge",
@@ -459,7 +459,7 @@ export const PORTFOLIO_DATA = {
           category: "Derivatives Risk Analytics",
           description: "Black-Scholes Options Greeks calculator and multi-leg strategy payoff simulator with probability-of-profit modeling.",
           liveUrl: "https://preview-chat-adb68929-53bb-43eb-81d5-fd15060237fa.space-z.ai/",
-          accent: "#65B89B"
+          accent: "#A1A1AA"
         },
         {
           id: "news-aggregator",
@@ -467,7 +467,7 @@ export const PORTFOLIO_DATA = {
           category: "Real-Time Market Ingestion",
           description: "Multi-source RSS clustering platform categorizing corporate filings and headlines across sectors for pre-market preparation.",
           liveUrl: "https://news-aggregator-kartik.onrender.com/",
-          accent: "#C5A46D"
+          accent: "#E4E4E7"
         }
       ]
     }
@@ -563,7 +563,7 @@ export const PORTFOLIO_DATA = {
   skills: [
     {
       category: "Research & Analysis",
-      color: "border-finance-teal text-finance-mist",
+      color: "border-white/15 text-[#F4F4F5]",
       skills: [
         "Equity Research",
         "Fundamental Analysis",
@@ -573,7 +573,7 @@ export const PORTFOLIO_DATA = {
         "Macroeconomic Analysis",
         "Market Research",
         "Competitive Analysis",
-        "Porter’s Five Forces",
+        "Porter's Five Forces",
         "SWOT Analysis",
         "Investment Research",
         "Investment Analysis"
@@ -581,7 +581,7 @@ export const PORTFOLIO_DATA = {
     },
     {
       category: "Valuation & Financial Modelling",
-      color: "border-finance-jade text-finance-mist",
+      color: "border-white/15 text-[#F4F4F5]",
       skills: [
         "Financial Modelling",
         "Financial Forecasting",
@@ -598,7 +598,7 @@ export const PORTFOLIO_DATA = {
     },
     {
       category: "Reporting & Corporate Analysis",
-      color: "border-finance-brass text-finance-mist",
+      color: "border-white/15 text-[#F4F4F5]",
       skills: [
         "Initiating Coverage Reports",
         "Research Report Writing",
@@ -610,7 +610,7 @@ export const PORTFOLIO_DATA = {
     },
     {
       category: "Markets, Tools & Instruments",
-      color: "border-finance-navy text-finance-mist",
+      color: "border-white/15 text-[#F4F4F5]",
       skills: [
         "Capital Markets",
         "Equity Derivatives",
@@ -631,7 +631,7 @@ export const PORTFOLIO_DATA = {
       id: "seven-ventures",
       title: "Investment Research Intern",
       issuer: "7even Ventures LLP (Reporting to Mr. Sajal Goel)",
-      issueDate: "November 30, 2026 — Present",
+      issueDate: "November 30, 2026 - Present",
       status: "Active Internship",
       credentialDescription: "Tracking markets, policy rates, and macro releases; analysing businesses, financial statements, valuations, and management quality; building financial models, investment notes, and supporting portfolio monitoring.",
       topics: [
@@ -693,7 +693,7 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: "nism-xv",
-      title: "NISM Series XV — Research Analyst Certification",
+      title: "NISM Series XV - Research Analyst Certification",
       issuer: "National Institute of Securities Markets (NISM)",
       subtitle: "SEBI Mandated Certification for Research Analysts",
       issueDate: "August 5, 2026",
@@ -712,7 +712,7 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: "nism-viii",
-      title: "NISM Series VIII — Equity Derivatives Certification",
+      title: "NISM Series VIII - Equity Derivatives Certification",
       issuer: "National Institute of Securities Markets (NISM)",
       subtitle: "SEBI Mandated Certification for Derivatives Markets",
       issueDate: "June 28, 2026",
@@ -732,9 +732,9 @@ export const PORTFOLIO_DATA = {
     {
       id: "wealth-management",
       title: "Investment Products & Wealth Management",
-      issuer: "Vivekananda Institute of Professional Studies (VIPS-TC) × CIEL × FinX",
+      issuer: "Vivekananda Institute of Professional Studies (VIPS-TC) Ã— CIEL Ã— FinX",
       subtitle: "Upskilling and Value Added Certification",
-      issueDate: "Academic Year 2025–26",
+      issueDate: "Academic Year 2025-26",
       status: "Successfully Completed",
       imagePreview: "/assets/certificates/Investment_Products_Wealth_Management_CIEL_VIPS.png",
       credentialDescription: "Specialized academic certification on wealth management, mutual fund structuring, portfolio asset allocation, and alternative investment products delivered jointly by VIPS-TC, CIEL, and FinX.",
@@ -748,16 +748,16 @@ export const PORTFOLIO_DATA = {
     {
       id: "cfa-investing-simulator",
       title: "Investing Simulator Challenge 2026",
-      issuer: "CFA Institute · Powered by AmplifyME",
+      issuer: "CFA Institute Â· Powered by AmplifyME",
       subtitle: "Simulated Institutional Multi-Asset Trading & Portfolio Management",
       issueDate: "October 8, 2026",
       status: "Challenge Completed",
-      score: "100% Flow Execution · 0% Fat Finger Errors",
+      score: "100% Flow Execution Â· 0% Fat Finger Errors",
       imagePreview: "/assets/certificates/CFA_AmplifyME_Investing_Simulator_2026.jpg",
       pdfDownload: "/assets/certificates/AmplifyME_Asset_Management_Results.pdf",
       credentialDescription: "Completed the CFA Institute ICAN Investing Simulator Challenge (AmplifyME). Rotated across Sell-Side Investment Banking (Market Making) and Buy-Side Asset Management managing a simulated ~$20M institutional multi-asset book with real-time macro flow execution.",
       topics: [
-        "Sell-Side Investment Banking: 56% Score · 100% First Flow Confirmation (FFC)",
+        "Sell-Side Investment Banking: 56% Score Â· 100% First Flow Confirmation (FFC)",
         "Zero Operational Errors: 0% Fat Finger Errors across 76 real-time executions",
         "Buy-Side Asset Management: ~$19.8M Portfolio Value Managed",
         "Risk Containment: 68% Buy-Side Risk Management (BSRM) with ~50% Cash Preservation",
@@ -772,7 +772,7 @@ export const PORTFOLIO_DATA = {
       subtitle: "Practical Tasks in Portfolio Optimization & Equity Evaluation",
       issueDate: "December 9, 2026",
       status: "Certificate of Completion",
-      score: "Verified · Forage",
+      score: "Verified Â· Forage",
       imagePreview: "/assets/certificates/Fidelity_Investment_Management_Forage_2026.png",
       pdfDownload: "/assets/certificates/Fidelity_Investment_Management_Forage_2026.pdf",
       credentialDescription: "Completed practical investment management tasks for Fidelity International via Forage, covering client investment advisory, managed portfolio optimisation, publicly listed equity evaluation, fixed income analysis, and multi-asset portfolio construction.",
@@ -818,24 +818,24 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: "bcom",
-      degree: "Bachelor of Commerce (Honours) — B.Com (H)",
+      degree: "Bachelor of Commerce (Honours) - B.Com (H)",
       institution: "Vivekananda Institute of Professional Studies (VIPS-TC), Delhi",
       location: "Delhi, India",
-      period: "August 2025 – Present",
+      period: "August 2025 - Present",
       gradeBadge: "CGPA: 8.20 / 10",
       highlights: [
         "Core focus in Corporate Finance, Advanced Accounting, Financial Management, and Business Economics.",
-        "Recipient of the Investment Products & Wealth Management certification (FinX × CIEL × VIPS-TC).",
+        "Recipient of the Investment Products & Wealth Management certification (FinX Ã— CIEL Ã— VIPS-TC).",
         "Applying theoretical corporate finance to hands-on equity research, company valuation, and financial modelling."
       ]
     },
     {
       id: "class-xii",
-      degree: "Class XII — Commerce with Mathematics",
+      degree: "Class XII - Commerce with Mathematics",
       institution: "M.M. Public School, Delhi",
       location: "Delhi, India",
       period: "2025",
-      gradeBadge: "88% · Ranked 3rd in Class",
+      gradeBadge: "88% Â· Ranked 3rd in Class",
       highlights: [
         "Ranked 3rd in Class across the entire Commerce Stream.",
         "Built strong quantitative foundation in Accountancy, Mathematics, Economics, and Business Studies."
@@ -846,7 +846,7 @@ export const PORTFOLIO_DATA = {
   careerTimeline: [
     {
       step: 1,
-      title: "Class XII — Commerce with Mathematics",
+      title: "Class 12th — Commerce with Mathematics",
       organization: "M.M. Public School, Delhi",
       periodOrDate: "2025",
       statusBadge: "Graduated",
@@ -856,119 +856,28 @@ export const PORTFOLIO_DATA = {
     },
     {
       step: 2,
-      title: "Bachelor of Commerce (Honours) — B.Com (H)",
+      title: "BCom — Bachelor of Commerce (Honours)",
       organization: "Vivekananda Institute of Professional Studies (VIPS-TC), Delhi",
-      periodOrDate: "Aug 2025 – Present (Ongoing)",
+      periodOrDate: "Aug 2025 – Present",
       statusBadge: "Undergraduate Degree",
       scoreOrDetail: "CGPA: 8.20 / 10",
-      description: "Rigorous curriculum covering Corporate Finance, Advanced Financial Accounting, Business Economics, and Financial Management.",
-      type: "education",
-      note: "Ongoing degree; research and certification milestones completed concurrently alongside academic terms."
+      description: "Corporate Finance, Advanced Financial Accounting, Business Economics, and Financial Management.",
+      type: "education"
     },
     {
       step: 3,
-      title: "Investment Products & Wealth Management",
-      organization: "VIPS-TC × CIEL × FinX",
-      periodOrDate: "Academic Year 2025–26",
-      statusBadge: "Completed",
-      scoreOrDetail: "Upskilling & Value Added Certification",
-      description: "Specialized academic certification on wealth planning, mutual fund structuring, fixed income products, and portfolio asset allocation.",
-      type: "certification",
-      certificateId: "wealth-management"
-    },
-    {
-      step: 4,
-      title: "Equity Research Cohort",
-      organization: "The Valuation School (Mentor: Parth Verma)",
-      periodOrDate: "2025–26 Cohort · Issued Aug 25, 2026",
-      statusBadge: "Completed & Certified",
-      scoreOrDetail: "Cert ID: fcf98a95-23d2",
-      description: "Intensive cohort program focused on fundamental equity research, financial statement forensics, 3-statement financial modelling, and DCF valuation discipline.",
-      type: "cohort",
-      certificateId: "valuation-school"
-    },
-    {
-      step: 5,
-      title: "VRL Logistics Ltd. — Initiating Coverage Report",
-      organization: "The Valuation School · Cohort Research Project",
-      periodOrDate: "Dec 2025 – Jul 2026",
-      statusBadge: "Initiating Coverage",
-      scoreOrDetail: "34 Pages · Linked DCF Model",
-      description: "Authored an exhaustive 34-page initiating coverage report on VRL Logistics Ltd. Conducted DCF valuation, relative EV/EBIT multiples, DuPont analysis, and peer benchmarking.",
-      type: "research",
-      note: "Cohort academic research project (not professional employment experience)."
-    },
-    {
-      step: 6,
-      title: "NISM Series VIII — Equity Derivatives Certification",
-      organization: "National Institute of Securities Markets (NISM)",
-      periodOrDate: "Jun 28, 2026 · Valid until Jun 27, 2029",
-      statusBadge: "Passed Examination",
-      scoreOrDetail: "Score: 70.25 / 100",
-      description: "SEBI-mandated qualification verifying mastery in equity derivatives mechanics, Futures & Options pricing, Options Greeks hedging, and risk containment.",
-      type: "certification",
-      certificateId: "nism-viii"
-    },
-    {
-      step: 7,
-      title: "NISM Series XV — Research Analyst Certification",
-      organization: "National Institute of Securities Markets (NISM)",
-      periodOrDate: "Aug 05, 2026 · Valid until Aug 04, 2029",
-      statusBadge: "Passed Examination",
-      scoreOrDetail: "Score: 61.75 / 100",
-      description: "SEBI-mandated qualification for Research Analysts covering Indian regulatory frameworks, economic analysis, company valuation, and professional ethics.",
-      type: "certification",
-      certificateId: "nism-xv"
-    },
-    {
-      step: 8,
-      title: "Investing Simulator Challenge 2026",
-      organization: "CFA Institute · Powered by AmplifyME",
-      periodOrDate: "Oct 08, 2026",
-      statusBadge: "Challenge Completed",
-      scoreOrDetail: "100% Flow Execution · ~$19.8M Book",
-      description: "Rotated across Sell-Side Market Making ($51,350 commission, 0% fat finger errors across 76 orders) and Buy-Side Asset Management managing a simulated ~$19.8M multi-asset book.",
-      type: "certification",
-      certificateId: "cfa-investing-simulator"
-    },
-    {
-      step: 9,
-      title: "McKinsey.org Forward Program",
-      organization: "McKinsey.org",
-      periodOrDate: "Dec 07, 2026",
-      statusBadge: "Program Completed",
-      scoreOrDetail: "Problem-Solving & Digital Toolkit",
-      description: "Completed the McKinsey.org Forward program developing structured problem-solving, influential communication, adaptability habits, and a foundational digital toolkit.",
-      type: "certification",
-      note: "Non-accredited completion badge (McKinsey.org is not an accredited education body).",
-      certificateId: "mckinsey-forward"
-    },
-    {
-      step: 10,
-      title: "Investment Management Job Simulation",
-      organization: "Fidelity International (via Forage)",
-      periodOrDate: "Dec 09, 2026",
-      statusBadge: "Certificate of Completion",
-      scoreOrDetail: "Multi-Asset Portfolio Construction",
-      description: "Completed practical simulations in client investment advisory, managed portfolio optimisation, listed equity evaluation, fixed income analysis, and multi-asset construction.",
-      type: "certification",
-      certificateId: "fidelity-forage"
-    },
-    {
-      step: 11,
-      title: "CFA Level I Candidate",
+      title: "CFA Level 1 Candidate",
       organization: "CFA Institute",
-      periodOrDate: "Active Candidate",
-      statusBadge: "CFA Program Candidate",
-      scoreOrDetail: "Level I Candidate",
-      description: "Active candidate in the globally recognized CFA Program. Registered candidate; not a CFA charterholder.",
-      type: "candidacy",
-      note: "Candidate designation strictly compliant with CFA Institute ethical guidelines."
+      periodOrDate: "2026 – Present",
+      statusBadge: "Candidate",
+      scoreOrDetail: "Level 1",
+      description: "Preparing for Level 1 across Ethics, Quantitative Methods, Financial Statement Analysis, Equity, and Fixed Income.",
+      type: "credential"
     }
   ] as CareerTimelineMilestone[],
 
   footer: {
     disclaimer: "This portfolio presents personal academic research and project work for educational and professional showcase purposes. Nothing on this website constitutes investment advice, a target price, or a recommendation to buy, sell, or hold any security.",
-    copyright: `© ${new Date().getFullYear()} Kartik Mathur. All rights reserved.`
+    copyright: `Â© ${new Date().getFullYear()} Kartik Mathur. All rights reserved.`
   }
 };

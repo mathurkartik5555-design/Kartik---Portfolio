@@ -22,16 +22,16 @@ export const ParallaxDataLayer: React.FC<ParallaxDataLayerProps> = ({
         style={{ y: y1 }}
         className="absolute inset-0"
       >
-        <div className="absolute top-[15%] left-[8%] font-mono text-[9px] text-finance-teal/30 tracking-widest uppercase">
+        <div className="type-label absolute top-[15%] left-[8%] text-white/15 tracking-widest uppercase">
           SEC // 0x4E92 · DCF-MODEL
         </div>
-        <div className="absolute top-[35%] right-[12%] font-mono text-[9px] text-finance-jade/25 tracking-widest uppercase">
+        <div className="type-label absolute top-[35%] right-[12%] text-white/15 tracking-widest uppercase">
           WACC // 11.25% · TG // 5.00%
         </div>
-        <div className="absolute top-[60%] left-[5%] font-mono text-[9px] text-finance-brass/25 tracking-widest uppercase">
+        <div className="type-label absolute top-[60%] left-[5%] text-white/15 tracking-widest uppercase">
           EV/EBITDA // 12.8x · PEER-BENCHMARK
         </div>
-        <div className="absolute top-[80%] right-[7%] font-mono text-[9px] text-finance-teal/25 tracking-widest uppercase">
+        <div className="type-label absolute top-[80%] right-[7%] text-white/15 tracking-widest uppercase">
           TAM // $429B FREIGHT
         </div>
       </motion.div>
@@ -41,9 +41,9 @@ export const ParallaxDataLayer: React.FC<ParallaxDataLayerProps> = ({
         style={{ y: y2, opacity }}
         className="absolute inset-0"
       >
-        <div className="absolute top-[25%] right-[22%] w-32 h-px bg-gradient-to-r from-transparent via-finance-teal/20 to-transparent" />
-        <div className="absolute top-[50%] left-[18%] w-48 h-px bg-gradient-to-r from-transparent via-finance-jade/15 to-transparent" />
-        <div className="absolute top-[75%] right-[15%] w-40 h-px bg-gradient-to-r from-transparent via-finance-brass/15 to-transparent" />
+        <div className="absolute top-[25%] right-[22%] w-32 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+        <div className="absolute top-[50%] left-[18%] w-48 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+        <div className="absolute top-[75%] right-[15%] w-40 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
       </motion.div>
     </div>
   );
