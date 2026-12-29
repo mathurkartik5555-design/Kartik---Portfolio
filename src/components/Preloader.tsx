@@ -5,12 +5,28 @@ interface PreloaderProps {
   onComplete: () => void;
 }
 
+// Some browsers block storage. The site must still open, so ignore the error.
+const wasSeen = () => {
+  try {
+    return sessionStorage.getItem('km_preloader_seen') === 'true';
+  } catch {
+    return false;
+  }
+};
+const markSeen = () => {
+  try {
+    sessionStorage.setItem('km_preloader_seen', 'true');
+  } catch {
+    /* nothing to save */
+  }
+};
+
 export const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion || sessionStorage.getItem('km_preloader_seen') === 'true') {
+    if (prefersReducedMotion || wasSeen()) {
       onComplete();
       return;
     }
@@ -24,7 +40,7 @@ export const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
         const next = prev + inc;
         if (next >= 100) {
           clearInterval(timer);
-          sessionStorage.setItem('km_preloader_seen', 'true');
+          markSeen();
           setTimeout(onComplete, 220);
           return 100;
         }
@@ -52,23 +68,23 @@ export const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
       <div className="absolute inset-0 bg-[#0B0C0E]/55" />
 
       <div className="relative z-10 w-full max-w-md px-6 space-y-5">
-        <div className="flex items-center justify-between text-xs font-mono text-[#D4A853]">
-          <span>EQUITY RESEARCH PORTFOLIO</span>
+        <div className="flex items-center justify-between text-sm font-['Hanken_Grotesk'] text-[#FFC43D]">
+          <span>Equity research portfolio</span>
           <span className="tabular-nums">{Math.round(progress)}%</span>
         </div>
 
         <div className="space-y-1.5">
-          <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#F5F2EB]">
+          <h1 className="font-['Cabinet_Grotesk'] text-4xl sm:text-5xl font-extrabold tracking-tight text-[#F5F2EB]">
             Kartik Mathur
           </h1>
-          <p className="text-sm font-mono text-[#C8C3B8]">
-            Equity Research Analyst · CFA Level 1 Candidate
+          <p className="text-base font-['Hanken_Grotesk'] text-[#C8C3B8]">
+            Investment Research Intern · CFA Level I Candidate
           </p>
         </div>
 
         <div className="h-[2px] w-full bg-white/15 overflow-hidden rounded-full">
           <motion.div
-            className="h-full bg-[#D4A853]"
+            className="h-full bg-[#FFC43D]"
             style={{ width: `${progress}%` }}
           />
         </div>

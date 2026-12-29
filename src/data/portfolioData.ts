@@ -105,7 +105,7 @@ export const PORTFOLIO_DATA = {
   personal: {
     name: "Kartik Mathur",
     heroTitle: "Equity Research Analyst",
-    heroSupportingKeywords: "Fundamental Research Â· Valuation Â· Financial Modelling Â· Industry Analysis",
+    heroSupportingKeywords: "Fundamental Research · Valuation · Financial Modelling · Industry Analysis",
     location: "Delhi, India",
     email: "mathurkartik5555@gmail.com",
     phone: "+91 9953728525",
@@ -114,7 +114,7 @@ export const PORTFOLIO_DATA = {
     github: "https://github.com/mathurkartik5555-design",
     existingSite: "https://kartik-mathur-portfolio.netlify.app/",
     avatarUrl: "/assets/images/kartik_mathur_portrait.png",
-    statusBadge: "Investment Research Intern Â· 7even Ventures LLP",
+    statusBadge: "Investment Research Intern · 7even Ventures LLP",
     heroSupporting: "",
     heroSecondary: "Research-led. Valuation-focused. Curious about how businesses compound.",
     heroBody: "Exploring businesses, markets, financial models, and the reasoning behind investment decisions.",
@@ -190,7 +190,7 @@ export const PORTFOLIO_DATA = {
       step: "03",
       title: "Financial Statement Forensics",
       headline: "Accounting Scrutiny & Cash Conversion",
-      description: "Audit balance sheets, income statements, and cash flows over 5â€“10 years using DuPont ROE decomposition and working capital analysis.",
+      description: "Audit balance sheets, income statements, and cash flows over 5–10 years using DuPont ROE decomposition and working capital analysis.",
       deliverables: ["Historical 5-10Y Audit", "DuPont Decomposition", "Free Cash Flow Conversion"],
       iconName: "FileSpreadsheet"
     },
@@ -217,25 +217,25 @@ export const PORTFOLIO_DATA = {
     title: "VRL Logistics Ltd.",
     badgeTitle: "Initiating Coverage",
     subtitle: "The Play of Operating Leverage in Indian Road Logistics",
-    cohortBadge: "Equity Research Cohort Â· The Valuation School",
+    cohortBadge: "Equity Research Cohort · The Valuation School",
     mentor: "Parth Verma",
     reportPages: 34,
-    date: "Dec 2025 â€“ Jul 2026",
+    date: "Dec 2025 – Jul 2026",
     pdfUrl: "/assets/docs/VRL_Logistics_Initiating_Coverage_Report.pdf",
     excelUrl: "/assets/docs/VRL_Logistics_Financial_Model_Kartik_Mathur.xlsx",
     coverImage: "/assets/images/vrl_report_cover.png",
     overview: "Authored an exhaustive 34-page initiating coverage equity research report on VRL Logistics Ltd., examining how transition from volume-chasing to margin-led growth drives operating leverage. Developed integrated financial models, DCF valuation, peer benchmarking against domestic and global logistics leaders, and corporate governance scrutiny.",
-    disclaimer: "This project is an academic and portfolio research exercise conducted during the Equity Research Cohort at The Valuation School. It does not constitute investment advice, a target price, or a recommendation to buy, sell, or hold any security.",
+    disclaimer: "This project is an academic and portfolio research exercise conducted during the Equity Research Cohort at The Valuation School. It does not constitute professional employment experience, investment advice, a target price, or a recommendation to buy, sell, or hold any security.",
     keyMetrics: [
       { label: "Report Length", value: "34 Pages", detail: "Comprehensive initiation study" },
-      { label: "FY26 Net Revenue", value: "â‚¹3,221 Cr", detail: "Tracked top-line execution" },
+      { label: "FY26 Net Revenue", value: "₹3,221 Cr", detail: "Tracked top-line execution" },
       { label: "EBITDA Margin", value: "20.8%", detail: "Operating margin expansion" },
-      { label: "Return on Equity (ROE)", value: "21.0%", detail: "Benchmarked via DuPont analysis" },
-      { label: "Indian Logistics TAM", value: "$178B â†’ $429B", detail: "FY20 to FY35F projection" },
-      { label: "Debt-Free Fleet", value: "77%", detail: "Fully depreciated asset-heavy fleet" },
+      { label: "Return on Equity (ROE)", value: "21.27%", detail: "Benchmarked via DuPont analysis" },
+      { label: "Indian Logistics TAM", value: "$178B → $429B", detail: "FY20 to FY35F projection" },
+      { label: "Debt-Free Fleet", value: "77%", detail: "Share of vehicles debt-free; 14% fully depreciated" },
     ],
     businessEngine: [
-      { step: "01", title: "REVENUE", subtitle: "Freight Tariffs & Network Billing", detail: "Pan-India goods transport revenue generated through 1,290+ branches across 28 states." },
+      { step: "01", title: "REVENUE", subtitle: "Freight Tariffs & Network Billing", detail: "Pan-India goods transport revenue generated through 1,290+ branches across 28 states and union territories." },
       { step: "02", title: "VOLUME GROWTH", subtitle: "B2B & LTL Tonnage Expansion", detail: "Market share capture from unorganized truckers accelerated by GST compliance." },
       { step: "03", title: "NETWORK SCALE", subtitle: "Hub-and-Spoke Density", detail: "Established transshipment hubs and ~5,900 vehicle fleet absorb higher route density." },
       { step: "04", title: "OPERATING LEVERAGE", subtitle: "Fixed Cost Absorption", detail: "Incremental volume routes at low marginal cost, driving dramatic margin throughput." },
@@ -249,7 +249,7 @@ export const PORTFOLIO_DATA = {
         title: "Asset-Heavy Competitive Moat",
         subtitle: "77% Debt-Free Fleet & In-House Workshops",
         summary: "VRL's dedicated fleet of ~5,900 commercial vehicles with in-house maintenance creates structural cost advantage.",
-        detail: "Unlike asset-light aggregators dependent on volatile spot rates, VRL owns 77% of its fleet debt-free. In-house body-building and tyre retreading facilities lower operating cost per km by 12â€“15% versus unorganized peers.",
+        detail: "Unlike asset-light aggregators dependent on volatile spot rates, VRL owns 77% of its fleet debt-free. In-house body-building and tyre retreading facilities lower operating cost per km by 12–15% versus unorganized peers.",
         metric: "77% Debt-Free"
       },
       {
@@ -266,7 +266,7 @@ export const PORTFOLIO_DATA = {
         number: "03",
         title: "GST & Dedicated Freight Corridor",
         subtitle: "Structural Tailwinds Favoring Organized LTL",
-        summary: "Indian road-freight TAM expanding from $178B to $429B by FY35 at 6.48% CAGR as formalization drives shift.",
+        summary: "Indian logistics TAM expanding from $178B to $429B by FY35 at 6.48% CAGR as formalization drives shift.",
         detail: "Strict compliance norms, E-way billing, and corporate vendor consolidation systematically shift volumes from unorganized operators to organized players with pan-India network tracking.",
         metric: "$429B TAM"
       },
@@ -275,9 +275,9 @@ export const PORTFOLIO_DATA = {
         number: "04",
         title: "Capital Discipline & Governance Audit",
         subtitle: "60.2% Promoter Alignment & Zero Pledge",
-        summary: "Promoter-led operating discipline with transparent capital allocation and robust return ratios (ROE 21.0%).",
+        summary: "Promoter-led operating discipline with transparent capital allocation and robust return ratios (ROE 21.27%).",
         detail: "Comprehensive audit of board independence, auditor tenure, KMP remuneration, and related-party transactions confirmed clean governance posture with conservative balance sheet leverage.",
-        metric: "21.0% ROE"
+        metric: "21.27% ROE"
       }
     ] as ThesisNode[],
     peersAnalyzed: [
@@ -291,12 +291,12 @@ export const PORTFOLIO_DATA = {
       {
         step: "01",
         name: "Business Model Analysis",
-        desc: "Analyzed VRL's integrated hub-and-spoke logistics network, ~5,900 commercial vehicle fleet, 1,290+ branches across 28 states, and in-house maintenance efficiency."
+        desc: "Analyzed VRL's integrated hub-and-spoke logistics network, ~5,900 commercial vehicle fleet, 1,290+ branches across 28 states and union territories, and in-house maintenance efficiency."
       },
       {
         step: "02",
         name: "Industry & Macro Outlook",
-        desc: "Sized Indian road-freight TAM ($178B to $429B by FY35 at 6.48% CAGR), mapped GST collection milestones, National Logistics Policy (NLP), and DFC tailwinds."
+        desc: "Sized Indian logistics TAM ($178B to $429B by FY35 at 6.48% CAGR), mapped GST collection milestones, National Logistics Policy (NLP), and DFC tailwinds."
       },
       {
         step: "03",
@@ -363,8 +363,8 @@ export const PORTFOLIO_DATA = {
       statusBadge: "Pipeline Engine",
       disclaimer: "Developed for rapid capital-markets due diligence and institutional research workflows.",
       accentColor: "#E4E4E7",
-      screenshotUrl: "/assets/images/projects/drhp-analyzer.png",
-      imagePreview: "/assets/images/projects/drhp-analyzer.png",
+      screenshotUrl: "/assets/images/projects/drhp-analyzer-placeholder.svg",
+      imagePreview: "/assets/images/projects/drhp-analyzer-placeholder.svg",
       pipeline: {
         input: "400+ Page SEBI DRHP Filing",
         output: "Red-Flag Audit & Valuation Summary"
@@ -434,7 +434,7 @@ export const PORTFOLIO_DATA = {
     outcome: "Better Research Workflow",
     beyondTheTerminal: {
       title: "Beyond the Terminal",
-      subtitle: "Finance â†’ Technology â†’ Experimentation",
+      subtitle: "Finance → Technology → Experimentation",
       statement: "A focused experimentation space building custom software tools that accelerate financial analysis without replacing fundamental discipline.",
       experiments: [
         {
@@ -665,7 +665,7 @@ export const PORTFOLIO_DATA = {
       status: "Completed",
       imagePreview: "/assets/certificates/McKinsey_Forward_Program.png",
       pdfDownload: "/assets/certificates/McKinsey_Forward_Program.pdf",
-      credentialDescription: "Completed the McKinsey.org Forward online learning program focused on structured problem-solving, influential communication, adaptability and resilience, and building a foundational digital toolkit.",
+      credentialDescription: "Completed the McKinsey.org Forward online learning program focused on structured problem-solving, influential communication, adaptability and resilience, and building a foundational digital toolkit. (Non-accredited completion badge; McKinsey.org is not an accredited education body.)",
       topics: [
         "McKinsey Structured Problem-Solving",
         "Effective & Influential Communication",
@@ -696,7 +696,7 @@ export const PORTFOLIO_DATA = {
       title: "NISM Series XV - Research Analyst Certification",
       issuer: "National Institute of Securities Markets (NISM)",
       subtitle: "SEBI Mandated Certification for Research Analysts",
-      issueDate: "August 5, 2026",
+      issueDate: "August 8, 2026",
       validUntil: "August 4, 2029",
       status: "Passed Examination",
       score: "61.75 / 100",
@@ -715,7 +715,7 @@ export const PORTFOLIO_DATA = {
       title: "NISM Series VIII - Equity Derivatives Certification",
       issuer: "National Institute of Securities Markets (NISM)",
       subtitle: "SEBI Mandated Certification for Derivatives Markets",
-      issueDate: "June 28, 2026",
+      issueDate: "July 1, 2026",
       validUntil: "June 27, 2029",
       status: "Passed Examination",
       score: "70.25 / 100",
@@ -732,7 +732,7 @@ export const PORTFOLIO_DATA = {
     {
       id: "wealth-management",
       title: "Investment Products & Wealth Management",
-      issuer: "Vivekananda Institute of Professional Studies (VIPS-TC) Ã— CIEL Ã— FinX",
+      issuer: "Vivekananda Institute of Professional Studies (VIPS-TC) × CIEL × FinX",
       subtitle: "Upskilling and Value Added Certification",
       issueDate: "Academic Year 2025-26",
       status: "Successfully Completed",
@@ -748,58 +748,21 @@ export const PORTFOLIO_DATA = {
     {
       id: "cfa-investing-simulator",
       title: "Investing Simulator Challenge 2026",
-      issuer: "CFA Institute Â· Powered by AmplifyME",
+      issuer: "CFA Institute · Powered by AmplifyME",
       subtitle: "Simulated Institutional Multi-Asset Trading & Portfolio Management",
       issueDate: "October 8, 2026",
       status: "Challenge Completed",
-      score: "100% Flow Execution Â· 0% Fat Finger Errors",
+      score: "100% Flow Execution · 0% Fat Finger Errors",
       imagePreview: "/assets/certificates/CFA_AmplifyME_Investing_Simulator_2026.jpg",
       pdfDownload: "/assets/certificates/AmplifyME_Asset_Management_Results.pdf",
       credentialDescription: "Completed the CFA Institute ICAN Investing Simulator Challenge (AmplifyME). Rotated across Sell-Side Investment Banking (Market Making) and Buy-Side Asset Management managing a simulated ~$20M institutional multi-asset book with real-time macro flow execution.",
       topics: [
-        "Sell-Side Investment Banking: 56% Score Â· 100% First Flow Confirmation (FFC)",
+        "Sell-Side Investment Banking: 56% Score · 100% First Flow Confirmation (FFC)",
         "Zero Operational Errors: 0% Fat Finger Errors across 76 real-time executions",
         "Buy-Side Asset Management: ~$19.8M Portfolio Value Managed",
         "Risk Containment: 68% Buy-Side Risk Management (BSRM) with ~50% Cash Preservation",
         "Live Market Equities: HSBC, Alibaba (BABA), BP, Volkswagen (VW), Microsoft (MSFT)",
         "Market Making: $51,350 Commission Generated across 63 Exchange & 13 Chat Trades"
-      ]
-    },
-    {
-      id: "fidelity-forage",
-      title: "Investment Management Job Simulation",
-      issuer: "Fidelity International (via Forage)",
-      subtitle: "Practical Tasks in Portfolio Optimization & Equity Evaluation",
-      issueDate: "December 9, 2026",
-      status: "Certificate of Completion",
-      score: "Verified Â· Forage",
-      imagePreview: "/assets/certificates/Fidelity_Investment_Management_Forage_2026.png",
-      pdfDownload: "/assets/certificates/Fidelity_Investment_Management_Forage_2026.pdf",
-      credentialDescription: "Completed practical investment management tasks for Fidelity International via Forage, covering client investment advisory, managed portfolio optimisation, publicly listed equity evaluation, fixed income analysis, and multi-asset portfolio construction.",
-      topics: [
-        "Client Investment Management Advisory",
-        "Managed Portfolio Optimisation",
-        "Publicly Listed Stock Evaluation",
-        "Fixed Income Investment Analysis",
-        "Multi-Asset Portfolio Construction",
-        "Market-Driven Investment Ideas"
-      ]
-    },
-    {
-      id: "mckinsey-forward",
-      title: "McKinsey.org Forward Program",
-      issuer: "McKinsey.org",
-      subtitle: "Problem-Solving, Structured Communication & Digital Toolkit",
-      issueDate: "December 7, 2026",
-      status: "Completed",
-      imagePreview: "/assets/certificates/McKinsey_Forward_2026.png",
-      pdfDownload: "/assets/certificates/McKinsey_Forward_2026.pdf",
-      credentialDescription: "Completed the McKinsey.org Forward online learning program focused on applying structured problem-solving frameworks, influential communication, adaptable resilience habits, and foundational digital toolkits. (Non-accredited completion badge; McKinsey.org is not an accredited education body.)",
-      topics: [
-        "McKinsey Approach to Problem-Solving",
-        "Effective & Influential Communication",
-        "Adaptability & Resilience Habits",
-        "Foundational Digital Toolkit"
       ]
     }
   ] as CertificateItem[],
@@ -825,7 +788,7 @@ export const PORTFOLIO_DATA = {
       gradeBadge: "CGPA: 8.20 / 10",
       highlights: [
         "Core focus in Corporate Finance, Advanced Accounting, Financial Management, and Business Economics.",
-        "Recipient of the Investment Products & Wealth Management certification (FinX Ã— CIEL Ã— VIPS-TC).",
+        "Recipient of the Investment Products & Wealth Management certification (FinX × CIEL × VIPS-TC).",
         "Applying theoretical corporate finance to hands-on equity research, company valuation, and financial modelling."
       ]
     },
@@ -835,7 +798,7 @@ export const PORTFOLIO_DATA = {
       institution: "M.M. Public School, Delhi",
       location: "Delhi, India",
       period: "2025",
-      gradeBadge: "88% Â· Ranked 3rd in Class",
+      gradeBadge: "88% · Ranked 3rd in Class",
       highlights: [
         "Ranked 3rd in Class across the entire Commerce Stream.",
         "Built strong quantitative foundation in Accountancy, Mathematics, Economics, and Business Studies."
@@ -877,7 +840,7 @@ export const PORTFOLIO_DATA = {
   ] as CareerTimelineMilestone[],
 
   footer: {
-    disclaimer: "This portfolio presents personal academic research and project work for educational and professional showcase purposes. Nothing on this website constitutes investment advice, a target price, or a recommendation to buy, sell, or hold any security.",
-    copyright: `Â© ${new Date().getFullYear()} Kartik Mathur. All rights reserved.`
+    disclaimer: "This portfolio presents academic research, personal projects and a general description of my internship work. Nothing on this website constitutes investment advice, a target price, or a recommendation to buy, sell, or hold any security.",
+    copyright: `© ${new Date().getFullYear()} Kartik Mathur. All rights reserved.`
   }
 };

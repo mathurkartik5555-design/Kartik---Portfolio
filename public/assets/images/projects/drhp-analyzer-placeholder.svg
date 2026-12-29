@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1917 927" role="img" aria-label="DRHP Analyzer, preview coming soon">
+  <rect width="1917" height="927" fill="#121418"/>
+  <rect x="1" y="1" width="1915" height="925" fill="none" stroke="#FFFFFF" stroke-opacity=".12" stroke-width="2"/>
+  <g transform="translate(868 200)" fill="none" stroke="#A1A1AA" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 0h108l60 60v168a12 12 0 0 1-12 12H12a12 12 0 0 1-12-12V12A12 12 0 0 1 12 0z"/>
+    <path d="M120 0v60h60M44 110h92M44 150h92M44 190h56"/>
+  </g>
+  <g font-family="'Hanken Grotesk', Figtree, 'Segoe UI', Arial, sans-serif" text-anchor="middle">
+    <text x="958" y="570" font-size="84" font-weight="700" fill="#F4F4F5">DRHP Analyzer</text>
+    <text x="958" y="650" font-size="44" fill="#A1A1AA">Preview coming soon</text>
+  </g>
+</svg>

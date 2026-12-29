@@ -1,93 +1,134 @@
-import React from 'react';
-import { Shield, FileText, ArrowUp, Home, Table, Linkedin, Github, Mail } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { useReducedMotion } from 'framer-motion';
+import { ArrowUp, ArrowUpRight } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
-import { GlassDock } from './GlassDock';
+import { CopyButton } from './site/CopyButton';
+import { scrollToY } from './site/hooks';
+import { PenSignature } from './site/PenSignature';
+
+const LINKS = [
+  ['#internship', 'Internship'],
+  ['#vrl-logistics', 'VRL report'],
+  ['#projects', 'Tools'],
+  ['#skills', 'Skills'],
+  ['#credentials', 'Certificates'],
+  ['#education', 'Timeline'],
+  ['#contact', 'Contact'],
+];
 
 export const Footer: React.FC = () => {
   const { footer, personal } = PORTFOLIO_DATA;
+  const still = Boolean(useReducedMotion());
+  const ref = useRef<HTMLElement>(null);
+  const signRef = useRef<HTMLDivElement>(null);
+  const [curtain, setCurtain] = useState(false);
+  const [play, setPlay] = useState(false);
 
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  // The footer can only wait behind the page when all of it fits on the screen
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const measure = () => setCurtain(!still && el.offsetHeight <= window.innerHeight);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    window.addEventListener('resize', measure);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', measure);
+    };
+  }, [still]);
+
+  // Start writing once the page has lifted clear of the name
+  useEffect(() => {
+    if (play) return;
+    const check = () => {
+      const page = ref.current?.previousElementSibling;
+      const sign = signRef.current?.getBoundingClientRect();
+      if (!page || !sign) return;
+      const edge = page.getBoundingClientRect().bottom;
+      if (edge <= sign.top + sign.height * 0.25 && sign.top + sign.height * 0.6 <= window.innerHeight) setPlay(true);
+    };
+    check();
+    window.addEventListener('scroll', check, { passive: true });
+    window.addEventListener('resize', check);
+    return () => {
+      window.removeEventListener('scroll', check);
+      window.removeEventListener('resize', check);
+    };
+  }, [play]);
+
+  // A link reached with the keyboard must not stay hidden behind the page
+  const uncover = (e: React.FocusEvent) => {
+    const page = ref.current?.previousElementSibling;
+    if (page && page.getBoundingClientRect().bottom > e.target.getBoundingClientRect().top) {
+      scrollToY(document.documentElement.scrollHeight);
+    }
   };
 
   return (
-    <footer className="bg-[#0B0C0E] border-t border-white/[0.12] pt-16 pb-12 text-[#A1A1AA]">
-      <div className="portfolio-container">
-        <div className="grid-12">
-          {/* Compliance & Factual Transparency Box */}
-          <div className="col-span-12 p-6 rounded-2xl bg-[#121418] border border-white/[0.12]">
-            <div className="flex items-start gap-4">
-              <Shield className="w-5 h-5 text-[#F4F4F5] shrink-0 mt-0.5" />
-              <div className="space-y-4">
-                <div className="type-label text-[#F4F4F5] uppercase tracking-wider">
-                  Institutional Research &amp; Academic Portfolio Disclosure
-                </div>
-                <p className="type-body text-[#A1A1AA]">
-                  {footer.disclaimer}
-                </p>
-                <div className="type-label text-[#71717A]">
-                  Designation Note: Kartik Mathur is a registered candidate with the CFA Institute (CFA Level I Candidate). He is not a CFA charterholder. All equity models, valuation multiples, and target scenarios are authored for academic portfolio evaluation.
-                </div>
-              </div>
-            </div>
+    <footer ref={ref} className="k-site k-paper k-footer" data-curtain={curtain} onFocus={uncover}>
+      <div className="k-wrap">
+        <div className="k-footer-grid">
+          <div className="k-footer-wide">
+            <h2>Write or call</h2>
+            <ul className="k-ink">
+              <li>
+                <a href={`mailto:${personal.email}`}>{personal.email}</a>
+                <CopyButton text={personal.email} label="email address" />
+              </li>
+              <li>
+                <a href={`tel:${personal.phone.replace(/\s+/g, '')}`}>{personal.phoneDisplay}</a>
+                <CopyButton text={personal.phone} label="phone number" />
+              </li>
+              <li>
+                <span>{personal.location}</span>
+              </li>
+            </ul>
           </div>
-
-          {/* Research Quick-Action Glass Dock */}
-          <div className="col-span-12 flex flex-col items-center justify-center gap-4 py-8">
-            <div className="type-label uppercase tracking-[0.2em] text-[#A1A1AA]">
-              Interactive Institutional Dock
-            </div>
-            <GlassDock
-              items={[
-                { title: "Home Overview", icon: <Home className="w-5 h-5 text-[#F4F4F5]" />, href: "#hero" },
-                { title: "VRL Coverage (PDF)", icon: <FileText className="w-5 h-5 text-[#F4F4F5]" />, href: PORTFOLIO_DATA.featuredResearch.pdfUrl },
-                { title: "Financial Model (.xlsx)", icon: <Table className="w-5 h-5 text-[#F4F4F5]" />, href: PORTFOLIO_DATA.featuredResearch.excelUrl },
-                { title: "LinkedIn Profile", icon: <Linkedin className="w-5 h-5 text-[#F4F4F5]" />, href: personal.linkedin },
-                { title: "GitHub Repositories", icon: <Github className="w-5 h-5 text-[#F4F4F5]" />, href: personal.github },
-                { title: "Direct Email", icon: <Mail className="w-5 h-5 text-[#F4F4F5]" />, href: `mailto:${personal.email}` },
-              ]}
-            />
+          <div>
+            <h2>Profiles</h2>
+            <ul className="k-ink">
+              <li>
+                <a href={personal.linkedin} target="_blank" rel="noopener noreferrer">
+                  LinkedIn <ArrowUpRight aria-hidden="true" />
+                </a>
+              </li>
+              <li>
+                <a href={personal.github} target="_blank" rel="noopener noreferrer">
+                  GitHub <ArrowUpRight aria-hidden="true" />
+                </a>
+              </li>
+            </ul>
           </div>
+          <nav aria-labelledby="footer-pages">
+            <h2 id="footer-pages">On this page</h2>
+            <ul>
+              {LINKS.map(([href, label]) => (
+                <li key={href}>
+                  <a href={href}>{label}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
 
-          {/* Footer Navigation & Brand Row */}
-          <div className="col-span-12 grid-12 items-center pb-8 border-b border-white/[0.12]">
-            <div className="col-span-12 md:col-span-4">
-              <div className="type-title text-white">Kartik Mathur</div>
-              <div className="type-label text-[#A1A1AA]">Equity Research Analyst · Delhi, India</div>
-            </div>
+        <div ref={signRef}>
+          <PenSignature play={play} still={still} />
+        </div>
 
-            {/* Quick links */}
-            <div className="col-span-12 md:col-span-6 flex flex-wrap items-center justify-start md:justify-center gap-4 type-label text-[#A1A1AA]">
-              <a href="#hero" className="hover:text-white transition-colors">Overview</a>
-              <a href="#research" className="hover:text-white transition-colors">Identity</a>
-              <a href="#vrl-logistics" className="hover:text-white transition-colors">VRL Coverage</a>
-              <a href="#projects" className="hover:text-white transition-colors">Finance AI</a>
-              <a href="#credentials" className="hover:text-white transition-colors">Credentials</a>
-              <a href="#contact" className="hover:text-white transition-colors">Contact</a>
-            </div>
-
-            {/* Scroll to Top button */}
-            <div className="col-span-12 md:col-span-2 flex justify-start md:justify-end">
-              <button
-                onClick={scrollToTop}
-                className="p-3 rounded-lg bg-[#181B20] hover:bg-[#272A32] border border-white/15 hover:border-white/30 text-[#F4F4F5] hover:text-white transition-all focus:outline-none"
-                aria-label="Scroll to top of page"
-              >
-                <ArrowUp className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
-
-          {/* Copyright & Meta */}
-          <div className="col-span-12 pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 type-label text-[#71717A]">
-            <div>
-              {footer.copyright}
-            </div>
-            <div className="flex items-center gap-4">
-              <span>Monochrome Institutional Architecture</span>
-              <span>·</span>
-              <span>Static Site Ready</span>
-            </div>
+        <div className="k-footer-grid k-footer-notes">
+          <p className="k-footer-wide">{footer.disclaimer}</p>
+          <p>
+            Kartik Mathur is a CFA Level I candidate registered with the CFA Institute. He is not a CFA
+            charterholder.
+          </p>
+          <div className="k-footer-end">
+            <a href="#hero" className="k-btn k-btn-line">
+              <span>Back to top</span>
+              <ArrowUp aria-hidden="true" />
+            </a>
+            <p>{footer.copyright}</p>
           </div>
         </div>
       </div>

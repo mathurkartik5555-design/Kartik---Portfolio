@@ -6,7 +6,7 @@ import { AnimatePresence } from 'framer-motion';
 import { Preloader } from './components/Preloader';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
-import { ResearchIdentity } from './components/ResearchIdentity';
+import { Internship } from './components/Internship';
 import { FeaturedResearch } from './components/FeaturedResearch';
 import { FinanceTools } from './components/FinanceTools';
 import { Skills } from './components/Skills';
@@ -14,7 +14,6 @@ import { Credentials } from './components/Credentials';
 import { Education } from './components/Education';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
-import { PixelCursorTrail } from './components/PixelCursorTrail';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -110,6 +109,10 @@ export const App: React.FC = () => {
         const y = targetEl.getBoundingClientRect().top + window.scrollY;
         window.scrollTo({ top: y, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
       }
+
+      // Move keyboard focus too, so the next Tab continues from the section
+      if (!targetEl.hasAttribute('tabindex')) targetEl.setAttribute('tabindex', '-1');
+      targetEl.focus({ preventScroll: true });
     };
 
     document.addEventListener('click', handleAnchorClick);
@@ -120,7 +123,7 @@ export const App: React.FC = () => {
   useEffect(() => {
     const sections = [
       'hero',
-      'research',
+      'internship',
       'vrl-logistics',
       'projects',
       'skills',
@@ -150,7 +153,7 @@ export const App: React.FC = () => {
   }, []);
 
   return (
-    <div className="type-body min-h-screen bg-[#0B0C0E] text-[#F4F4F5] selection:bg-zinc-200 selection:text-[#0B0C0E] flex flex-col relative overflow-x-clip">
+    <div className="type-body min-h-screen bg-[#0B0C0E] text-[#F4F4F5] selection:bg-zinc-200 selection:text-[#0B0C0E] flex flex-col relative isolate overflow-x-clip">
 
       {/* Cinematic Institutional Preloader */}
       <AnimatePresence mode="wait">
@@ -159,14 +162,11 @@ export const App: React.FC = () => {
         )}
       </AnimatePresence>
 
-      {/* Ambient Interactive Pixel Cursor Trail */}
-      <PixelCursorTrail enabled={!isLoading} />
-
       <Navbar activeSection={activeSection} />
 
-      <main className="flex-1 overflow-x-clip">
-        <Hero />
-        <ResearchIdentity />
+      <main className="flex-1 overflow-x-clip bg-[#0B0C0E]">
+        <Hero ready={!isLoading} />
+        <Internship />
         <FeaturedResearch />
         <FinanceTools />
         <Skills />
